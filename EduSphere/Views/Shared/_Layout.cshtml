@@ -1,0 +1,646 @@
+@inject ApplicationDbContext DbContext
+@{
+    var currentUserId = User.GetUserId();
+    var bookmarkCount = 0;
+    var unreadNotificationCount = 0;
+    var unresolvedReportCount = 0;
+    var isAuthenticated = User.Identity?.IsAuthenticated == true;
+    var isAdminSession = isAuthenticated && User.IsInRole(nameof(UserRole.Admin));
+    var isExpertSession = isAuthenticated && User.IsInRole(nameof(UserRole.Expert));
+    var isExpertPendingSession = isAuthenticated && User.IsInRole(nameof(UserRole.ExpertPending));
+    var isGhostSession = isAuthenticated && User.IsInRole(nameof(UserRole.Ghost));
+    var isNonAdminMemberSession = isAuthenticated && !isAdminSession && !isGhostSession;
+    
+    var identityName = User.Identity?.Name;
+    var avatarText = isAuthenticated && !string.IsNullOrWhiteSpace(identityName)
+        ? identityName.Substring(0, 1).ToUpperInvariant()
+        : "S";
+
+    List<Notification> adminNotifications = new();
+
+    if (isAuthenticated && currentUserId.HasValue)
+    {
+        unreadNotificationCount = await DbContext.Notifications
+            .AsNoTracking()
+            .CountAsync(notification =>
+                notification.UserId == currentUserId.Value &&
+                !notification.IsRead);
+
+        if (isNonAdminMemberSession)
+        {
+            bookmarkCount = await DbContext.Bookmarks
+                .AsNoTracking()
+                .CountAsync(bookmark =>
+                    bookmark.UserId == currentUserId.Value &&
+                    bookmark.Resource != null &&
+                    bookmark.Resource.Status == ResourceStatus.Approved);
+        }
+
+        if (isAdminSession)
+        {
+            unresolvedReportCount = await DbContext.ResourceReports
+                .AsNoTracking()
+                .CountAsync(report => !report.IsResolved);
+
+            adminNotifications = await DbContext.Notifications
+                .AsNoTracking()
+                .Where(n => n.UserId == currentUserId.Value && !n.IsRead)
+                .OrderByDescending(n => n.CreatedAt)
+                .Take(10)
+                .ToListAsync();
+        }
+    }
+
+    var currentController = ViewContext.RouteData.Values["controller"]?.ToString() ?? string.Empty;
+    var currentAction = ViewContext.RouteData.Values["action"]?.ToString() ?? string.Empty;
+    var pageTitle = ViewData["Title"] as string ?? "EduSphere";
+    var searchQuery = Context.Request.Query["q"].ToString();
+    var showTopbarEyebrow = !string.IsNullOrWhiteSpace(currentController) &&
+                            !string.Equals(currentController, pageTitle, StringComparison.OrdinalIgnoreCase);
+
+    var isHome = string.Equals(currentController, "Home", StringComparison.OrdinalIgnoreCase) && 
+                 string.Equals(currentAction, "Index", StringComparison.OrdinalIgnoreCase);
+
+    // Pages that are always accessible regardless of auth state
+    var isAuthPage = string.Equals(currentController, "Account", StringComparison.OrdinalIgnoreCase) &&
+                     (string.Equals(currentAction, "Login", StringComparison.OrdinalIgnoreCase) ||
+                      string.Equals(currentAction, "Register", StringComparison.OrdinalIgnoreCase));
+
+    string blurScenario = "None";
+    if (!isAuthenticated && !isAuthPage)
+    {
+        blurScenario = isHome ? "A_Home" : "A_Other";
+    }
+    else if (User.IsInRole(nameof(UserRole.Ghost)) && !isAuthPage)
+    {
+        blurScenario = isHome ? "None" : "C_Other";
+    }
+
+    string NavClass(string controller, string? action = null)
+    {
+        var controllerMatch = string.Equals(currentController, controller, StringComparison.OrdinalIgnoreCase);
+        var actionMatch = action is null || string.Equals(currentAction, action, StringComparison.OrdinalIgnoreCase);
+        return controllerMatch && actionMatch ? "nav-link-item is-active" : "nav-link-item";
+    }
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@pageTitle - EduSphere</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Julius+Sans+One&family=Monda:wght@400;700&family=Merriweather:wght@400;700&family=Mulish:wght@300;400;500;600;700&family=Droid+Serif:wght@400;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <style>
+        .blurred-page {
+          filter: blur(6px);
+          pointer-events: none;
+          user-select: none;
+        }
+
+        .overlay-container {
+          position: fixed;
+          inset: 0;
+          z-index: 9999;
+          background: rgba(0,0,0,0.55);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+
+        .overlay-container-home {
+          position: fixed;
+          bottom: 10vh;
+          left: 50%;
+          transform: translateX(-50%);
+          z-index: 9999;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+
+        .overlay-modal {
+          background: white;
+          border-radius: 16px;
+          padding: 40px;
+          max-width: 420px;
+          width: 90%;
+          text-align: center;
+          box-shadow: 0 25px 60px rgba(0,0,0,0.4);
+        }
+    </style>
+</head>
+<body class="@(new[] {"A_Other", "C_Other"}.Contains(blurScenario) ? "overflow-hidden" : "")">
+
+@if (blurScenario != "None")
+{
+    var overlayBgClass = blurScenario == "A_Home" ? "overlay-container-home" : "overlay-container";
+    <div class="@overlayBgClass">
+        <div class="overlay-modal">
+            @if (blurScenario.StartsWith("A"))
+            {
+                <h3 class="fw-bold mb-3">Sign in to access EduSphere</h3>
+                <p class="text-muted mb-4">Join EduSphere to explore approved academic materials, share quality references, and track your learning activity.</p>
+                <div class="d-grid gap-2">
+                    <a asp-controller="Account" asp-action="Login" class="btn btn-primary">Login</a>
+                    <a asp-controller="Account" asp-action="Register" class="btn btn-outline-secondary">Register</a>
+                </div>
+            }
+            else if (blurScenario == "C_Other")
+            {
+                <div class="display-4 mb-3">&#128274;</div>
+                <h3 class="fw-bold mb-3">View-Only Access</h3>
+                <p class="text-muted mb-4">Your expert application was not approved. You can explore the home page freely. Other features require a standard or expert account.</p>
+                <div class="d-grid gap-2">
+                    <a asp-controller="Home" asp-action="Index" class="btn btn-primary">Go to Home</a>
+                    <a href="mailto:admin@edusphere.com" class="btn btn-outline-secondary">Contact Admin</a>
+                </div>
+            }
+        </div>
+    </div>
+}
+
+<!-- Toast container for SignalR notifications -->
+<div id="notification-toast-container"
+     class="toast-container position-fixed bottom-0 end-0 p-3"
+     style="z-index: 9999;">
+</div>
+
+<div class="app-shell @(new[] {"A_Other", "C_Other"}.Contains(blurScenario) ? "blurred-page" : "")">
+    <button class="app-overlay" type="button" data-sidebar-close aria-label="Close navigation"></button>
+
+    <aside class="app-sidebar" data-sidebar data-reveal>
+        <div class="sidebar-brand">
+            <a class="brand-mark" asp-controller="@(isAdminSession ? "Admin" : "Home")" asp-action="@(isAdminSession ? "Dashboard" : "Index")">
+                Edu<span>Sphere</span>
+            </a>
+        </div>
+
+        @if (isAuthenticated)
+        {
+            <div class="role-banner @(isAdminSession ? "role-banner-admin" : null)">
+                <span class="role-kicker">Signed in as</span>
+                <strong>
+                    @(isAdminSession
+                        ? "Administrator"
+                        : isExpertSession
+                            ? "Expert"
+                            : isExpertPendingSession
+                                ? "Expert (Pending Review)"
+                                : "Student")
+                </strong>
+            </div>
+        }
+        else
+        {
+            <div class="role-banner">
+                <span class="role-kicker">Visitor</span>
+                <strong>Explore the resource library</strong>
+            </div>
+        }
+
+        <nav class="sidebar-nav">
+            @if (isAdminSession)
+            {
+                <div class="nav-group">
+                    <div class="nav-group-label">Admin</div>
+                    <a class="@NavClass("Admin", "Dashboard")" style="--nav-index: 1;" asp-controller="Admin" asp-action="Dashboard">
+                        <span class="nav-glyph" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+                                <rect x="14" y="3" width="7" height="4" rx="1.5"></rect>
+                                <rect x="14" y="10" width="7" height="11" rx="1.5"></rect>
+                                <rect x="3" y="13" width="7" height="8" rx="1.5"></rect>
+                            </svg>
+                        </span>
+                        <span>Dashboard</span>
+                    </a>
+                    <a class="@NavClass("Admin", "Resources")" style="--nav-index: 2;" asp-controller="Admin" asp-action="Resources">
+                        <span class="nav-glyph" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <path d="M4 6.5C4 5.67 4.67 5 5.5 5h13A1.5 1.5 0 0 1 20 6.5v11A1.5 1.5 0 0 1 18.5 19h-13A1.5 1.5 0 0 1 4 17.5v-11z"></path>
+                                <path d="M8 9h8"></path>
+                                <path d="M8 13h8"></path>
+                            </svg>
+                        </span>
+                        <span>Resources</span>
+                    </a>
+                    <a class="@NavClass("Admin", "Reports")" style="--nav-index: 3;" asp-controller="Admin" asp-action="Reports">
+                        <span class="nav-glyph" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <path d="M5 3v18"></path>
+                                <path d="M5 4h10l-1.5 3L15 10H5"></path>
+                            </svg>
+                        </span>
+                        <span>Reports</span>
+                        @if (unresolvedReportCount > 0)
+                        {
+                            <span class="nav-badge nav-badge-coral">@unresolvedReportCount</span>
+                        }
+                    </a>
+                    <a class="@NavClass("Admin", "Users")" style="--nav-index: 4;" asp-controller="Admin" asp-action="Users">
+                        <span class="nav-glyph" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <circle cx="9.5" cy="8" r="3"></circle>
+                                <path d="M3 19a6.5 6.5 0 0 1 13 0"></path>
+                                <path d="M17 18v-1.1a3.4 3.4 0 0 0-2.7-3.3"></path>
+                                <path d="M15.5 5.2a3 3 0 0 1 0 5.6"></path>
+                            </svg>
+                        </span>
+                        <span>Users</span>
+                    </a>
+                    <a class="@NavClass("Admin", "Experts")" style="--nav-index: 5;" asp-controller="Admin" asp-action="Experts">
+                        <span class="nav-glyph" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <path d="m9 12 2 2 4-4"></path>
+                                <path d="M12 3l7 4v5c0 5-3.3 7.7-7 9-3.7-1.3-7-4-7-9V7l7-4z"></path>
+                            </svg>
+                        </span>
+                        <span>Expert Apps</span>
+                    </a>
+                </div>
+            }
+            else
+            {
+                <div class="nav-group">
+                    <div class="nav-group-label">Library</div>
+                    <a class="@NavClass("Home", "Index")" style="--nav-index: 1;" asp-controller="Home" asp-action="Index">
+                        <span class="nav-glyph" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <path d="M3 10.5 12 3l9 7.5"></path>
+                                <path d="M5 9.5V21h14V9.5"></path>
+                                <path d="M9.5 21v-6h5v6"></path>
+                            </svg>
+                        </span>
+                        <span>Home</span>
+                    </a>
+                    <a class="@(string.Equals(currentController, "Resource", StringComparison.OrdinalIgnoreCase) && string.Equals(currentAction, "Index", StringComparison.OrdinalIgnoreCase) ? "nav-link-item is-active" : "nav-link-item")" style="--nav-index: 2;" asp-controller="Resource" asp-action="Index">
+                        <span class="nav-glyph" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <rect x="4" y="4" width="4" height="16" rx="1"></rect>
+                                <rect x="10" y="4" width="4" height="16" rx="1"></rect>
+                                <rect x="16" y="4" width="4" height="16" rx="1"></rect>
+                            </svg>
+                        </span>
+                        <span>Library</span>
+                    </a>
+                    @if (isNonAdminMemberSession)
+                    {
+                        <a class="@NavClass("Resource", "Bookmarks")" style="--nav-index: 3;" asp-controller="Resource" asp-action="Bookmarks">
+                            <span class="nav-glyph" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none">
+                                    <path d="M7 4h10a1 1 0 0 1 1 1v15l-6-3-6 3V5a1 1 0 0 1 1-1z"></path>
+                                </svg>
+                            </span>
+                            <span>Bookmarks</span>
+                            @if (bookmarkCount > 0)
+                            {
+                                <span class="nav-badge">@bookmarkCount</span>
+                            }
+                        </a>
+                        <a class="@NavClass("Resource", "Upload")" style="--nav-index: 4;" asp-controller="Resource" asp-action="Upload">
+                            <span class="nav-glyph" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none">
+                                    <path d="M12 16V6"></path>
+                                    <path d="m8 10 4-4 4 4"></path>
+                                    <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"></path>
+                                </svg>
+                            </span>
+                            <span>Upload</span>
+                        </a>
+                        @if (isExpertSession)
+                        {
+                            <a class="@NavClass("Expert", "Dashboard")" style="--nav-index: 5;" asp-controller="Expert" asp-action="Dashboard">
+                                <span class="nav-glyph" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none">
+                                        <path d="M4 19h16"></path>
+                                        <path d="m6 15 3-3 3 2 5-6"></path>
+                                        <circle cx="6" cy="15" r="1"></circle>
+                                        <circle cx="9" cy="12" r="1"></circle>
+                                        <circle cx="12" cy="14" r="1"></circle>
+                                        <circle cx="17" cy="8" r="1"></circle>
+                                    </svg>
+                                </span>
+                                <span>Expert Dashboard</span>
+                            </a>
+                        }
+                    }
+                </div>
+
+                <div class="nav-group">
+                    <div class="nav-group-label">Account</div>
+                    @if (isNonAdminMemberSession)
+                    {
+                        <a class="@NavClass("Account", "Profile")" style="--nav-index: 6;" asp-controller="Account" asp-action="Profile">
+                            <span class="nav-glyph" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none">
+                                    <circle cx="12" cy="8" r="4"></circle>
+                                    <path d="M4 20a8 8 0 0 1 16 0"></path>
+                                </svg>
+                            </span>
+                            <span>Profile</span>
+                        </a>
+                        <a class="@NavClass("Notifications", "Index")" style="--nav-index: 7;" asp-controller="Notifications" asp-action="Index">
+                            <span class="nav-glyph" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none">
+                                    <path d="M15 17h4l-1.4-1.4a2 2 0 0 1-.6-1.4V11a5 5 0 1 0-10 0v3.2a2 2 0 0 1-.6 1.4L5 17h4"></path>
+                                    <path d="M9 17a3 3 0 0 0 6 0"></path>
+                                </svg>
+                            </span>
+                            <span>Notifications</span>
+                            @if (unreadNotificationCount > 0)
+                            {
+                                <span class="nav-badge nav-badge-coral" data-notification-nav-badge>@unreadNotificationCount</span>
+                            }
+                            else
+                            {
+                                <span class="nav-badge nav-badge-coral d-none" data-notification-nav-badge>0</span>
+                            }
+                        </a>
+                    }
+                    @if (!isAuthenticated)
+                    {
+                        <a class="@NavClass("Account", "Login")" style="--nav-index: 8;" asp-controller="Account" asp-action="Login">
+                            <span class="nav-glyph" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none">
+                                    <path d="M15 3h4a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1h-4"></path>
+                                    <path d="m10 17 5-5-5-5"></path>
+                                    <path d="M15 12H3"></path>
+                                </svg>
+                            </span>
+                            <span>Login</span>
+                        </a>
+                        <a class="@NavClass("Account", "Register")" style="--nav-index: 9;" asp-controller="Account" asp-action="Register">
+                            <span class="nav-glyph" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none">
+                                    <circle cx="10" cy="8" r="4"></circle>
+                                    <path d="M2 20a8 8 0 0 1 16 0"></path>
+                                    <path d="M19 8v6"></path>
+                                    <path d="M16 11h6"></path>
+                                </svg>
+                            </span>
+                            <span>Register</span>
+                        </a>
+                    }
+                </div>
+            }
+        </nav>
+
+        <div class="sidebar-foot">
+            <div class="foot-avatar">@avatarText</div>
+            <div>
+                <div class="foot-name">@(isAuthenticated ? identityName : "EduSphere")</div>
+                <div class="foot-role">
+                    @if (isAuthenticated)
+                    {
+                        if (isAdminSession) { <text>Administrator</text> }
+                        else if (isExpertSession) { <text>Expert (Approved)</text> }
+                        else if (isExpertPendingSession) { <text>Expert (Review Pending)</text> }
+                        else if (isGhostSession) { <text>Ghost mode</text> }
+                        else { <text>Student account</text> }
+                    }
+                    else
+                    {
+                        <text>Academic resource network</text>
+                    }
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <div class="app-main">
+        <header class="app-topbar">
+            <div class="topbar-copy">
+                <button class="sidebar-toggle" type="button" data-sidebar-toggle aria-label="Open navigation">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <div class="topbar-heading">
+                    @if (showTopbarEyebrow)
+                    {
+                        <div class="topbar-eyebrow">@currentController</div>
+                    }
+                    <div class="topbar-title">@pageTitle</div>
+                </div>
+            </div>
+
+            <div class="topbar-tools">
+                @if (isAuthenticated)
+                {
+                    <form asp-controller="Resource" asp-action="Index" method="get" class="topbar-search" role="search">
+                        <span class="search-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <circle cx="11" cy="11" r="7"></circle>
+                                <path d="m20 20-3.2-3.2"></path>
+                            </svg>
+                        </span>
+                        <label class="visually-hidden" for="global-resource-search">Search resources</label>
+                        <input id="global-resource-search" type="text" name="q" value="@searchQuery" placeholder="Search resources, topics, keywords" />
+                        <button type="submit" class="topbar-search-btn">Search</button>
+                    </form>
+
+                    <div class="session-tools">
+                        @if (isNonAdminMemberSession)
+                        {
+                            <a class="topbar-utility" asp-controller="Notifications" asp-action="Index">
+                                <span class="topbar-utility-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none">
+                                        <path d="M15 17h4l-1.4-1.4a2 2 0 0 1-.6-1.4V11a5 5 0 1 0-10 0v3.2a2 2 0 0 1-.6 1.4L5 17h4"></path>
+                                        <path d="M9 17a3 3 0 0 0 6 0"></path>
+                                    </svg>
+                                </span>
+                                <span class="visually-hidden">Alerts</span>
+                                <span
+                                    id="notificationBadge"
+                                    class="utility-count @(unreadNotificationCount == 0 ? "d-none" : null)"
+                                    data-notification-badge
+                                    data-endpoint="@Url.Action("GetUnreadCount", "Notifications")">
+                                    @unreadNotificationCount
+                                </span>
+                            </a>
+                        }
+                        else if (isAdminSession)
+                        {
+                            <div class="dropdown d-inline-block">
+                                <a class="topbar-utility" href="#" id="admin-notifications-dropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                                    <span class="topbar-utility-icon" aria-hidden="true">
+                                        <svg viewBox="0 0 24 24" fill="none">
+                                            <path d="M15 17h4l-1.4-1.4a2 2 0 0 1-.6-1.4V11a5 5 0 1 0-10 0v3.2a2 2 0 0 1-.6 1.4L5 17h4"></path>
+                                            <path d="M9 17a3 3 0 0 0 6 0"></path>
+                                        </svg>
+                                    </span>
+                                    <span class="visually-hidden">Alerts</span>
+                                    <span
+                                        id="adminNotificationBadge"
+                                        class="utility-count @(unreadNotificationCount == 0 ? "d-none" : null)"
+                                        data-notification-badge
+                                        data-endpoint="@Url.Action("GetUnreadCount", "Notifications")">
+                                        @unreadNotificationCount
+                                    </span>
+                                </a>
+                                <ul class="dropdown-menu dropdown-menu-end shadow-lg admin-alerts-menu" aria-labelledby="admin-notifications-dropdown">
+                                    <li><h6 class="dropdown-header">Pending Reports</h6></li>
+                                    @if (adminNotifications.Count == 0)
+                                    {
+                                        <li><span class="dropdown-item text-muted">No new notifications</span></li>
+                                    }
+                                    else
+                                    {
+                                        foreach (var notification in adminNotifications)
+                                        {
+                                            <li>
+                                                <div class="dropdown-item d-flex justify-content-between align-items-center admin-alert-item">
+                                                    <small>@notification.Message</small>
+                                                    <form asp-controller="Admin" method="post" asp-action="MarkReadAndGo">
+                                                        @Html.AntiForgeryToken()
+                                                        <input type="hidden" name="notificationId" value="@notification.NotificationId" />
+                                                        <button type="submit" class="btn btn-sm btn-outline-primary ms-2 admin-alert-review">Review</button>
+                                                    </form>
+                                                </div>
+                                            </li>
+                                            <li><hr class="dropdown-divider"></li>
+                                        }
+                                    }
+                                </ul>
+                            </div>
+                        }
+
+                        <div class="user-chip">
+                            <span class="user-chip-name">@identityName</span>
+                            <span class="user-chip-role">
+                                @(isAdminSession ? "Admin" : (isExpertSession ? "Expert" : (isExpertPendingSession ? "Pending Expert" : (isGhostSession ? "Ghost" : "Student"))))
+                            </span>
+                        </div>
+
+                        <form class="logout-form"
+                              asp-controller="Account"
+                              asp-action="Logout"
+                              method="post"
+                              data-confirm-title="Confirm logout"
+                              data-confirm-message="Are you sure you want to log out of EduSphere?"
+                              data-confirm-submit-label="Log out"
+                              data-confirm-button-class="btn btn-primary">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="scheme" value="@(isAdminSession ? EduSphere.Security.AuthSchemes.Admin : EduSphere.Security.AuthSchemes.Student)" />
+                            <button class="btn btn-outline-secondary btn-sm topbar-logout-btn" type="submit">Logout</button>
+                        </form>
+                    </div>
+                }
+                else
+                {
+                    <div class="session-tools session-tools-guest">
+                        <a class="btn btn-outline-secondary btn-sm" asp-controller="Account" asp-action="Login">Login</a>
+                        <a class="btn btn-primary btn-sm" asp-controller="Account" asp-action="Register">Register</a>
+                    </div>
+                }
+            </div>
+        </header>
+
+        <main class="page-stage @(blurScenario != "None" ? "blurred-page" : "")">
+            @if (TempData["Success"] is string successMessage)
+            {
+                <div class="alert alert-success" role="alert" data-reveal>@successMessage</div>
+            }
+            @if (TempData["Error"] is string errorMessage)
+            {
+                <div class="alert alert-danger" role="alert" data-reveal>@errorMessage</div>
+            }
+
+            <div class="page-body">
+                @RenderBody()
+            </div>
+        </main>
+    </div>
+</div>
+
+<div class="modal fade" id="actionConfirmModal" tabindex="-1" aria-labelledby="actionConfirmModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title fs-5" id="actionConfirmModalLabel">Confirm action</h2>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p class="mb-0" data-confirm-modal-message>Are you sure you want to continue?</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-danger" data-confirm-modal-submit>Confirm</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="~/js/site.js" asp-append-version="true"></script>
+
+<!-- SignalR client library -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/8.0.0/signalr.min.js"></script>
+
+@if (isAuthenticated)
+{
+    <script>
+    (function () {
+        // Build SignalR connection to the hub endpoint defined in Program.cs
+        const connection = new signalR.HubConnectionBuilder()
+            .withUrl("/hubs/notifications")
+            .withAutomaticReconnect()   // auto-reconnect if connection drops
+            .build();
+
+        // This event name must match the string in PushRealTimeAsync: "ReceiveNotification"
+        connection.on("ReceiveNotification", function (message) {
+            showNotificationToast(message);
+            incrementNotificationBadge();
+        });
+
+        connection.start().catch(function (err) {
+            console.error("SignalR connection failed:", err.toString());
+        });
+
+        function showNotificationToast(message) {
+            // Create a Bootstrap toast notification
+            const container = document.getElementById('notification-toast-container');
+            const toastId = 'toast-' + Date.now();
+            const html = `
+                <div id="${toastId}" class="toast align-items-center text-bg-primary border-0"
+                     role="alert" aria-live="assertive" aria-atomic="true">
+                    <div class="d-flex">
+                        <div class="toast-body">
+                            <strong>&#128276; Notification</strong><br>${message}
+                        </div>
+                        <button type="button" class="btn-close btn-close-white me-2 m-auto"
+                                data-bs-dismiss="toast" aria-label="Close"></button>
+                    </div>
+                </div>`;
+            container.insertAdjacentHTML('beforeend', html);
+            const toastEl = document.getElementById(toastId);
+            const toast = new bootstrap.Toast(toastEl, { delay: 6000 });
+            toast.show();
+            // Clean up DOM after hide
+            toastEl.addEventListener('hidden.bs.toast', () => toastEl.remove());
+        }
+
+        function incrementNotificationBadge() {
+            const badges = document.querySelectorAll('[data-notification-badge], [data-notification-nav-badge]');
+            badges.forEach((badge) => {
+                const current = parseInt(badge.textContent, 10) || 0;
+                badge.textContent = current + 1;
+                badge.classList.remove('d-none');
+            });
+        }
+    })();
+    </script>
+}
+
+@await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
+
+
+
+

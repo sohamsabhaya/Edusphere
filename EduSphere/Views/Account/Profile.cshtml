@@ -1,0 +1,161 @@
+@model ProfileViewModel
+@{
+    ViewData["Title"] = "My Profile";
+
+    string GetStatusClass(ResourceStatus status) => status switch
+    {
+        ResourceStatus.Pending => "text-bg-warning",
+        ResourceStatus.Approved => "text-bg-success",
+        ResourceStatus.Rejected => "text-bg-danger",
+        _ => "text-bg-secondary"
+    };
+
+    string GetSubjectClass(string subject)
+    {
+        var normalized = subject.Trim().ToLowerInvariant();
+        if (normalized.Contains("security") || normalized.Contains("database"))
+        {
+            return "subject-pill subject-coral";
+        }
+
+        if (normalized.Contains("ai") || normalized.Contains("machine") || normalized.Contains("data"))
+        {
+            return "subject-pill subject-indigo";
+        }
+
+        if (normalized.Contains("theory") || normalized.Contains("cloud") || normalized.Contains("devops"))
+        {
+            return "subject-pill subject-amber";
+        }
+
+        return "subject-pill";
+    }
+}
+
+<section class="profile-shell">
+    <div class="page-head">
+        <div>
+            <div class="section-kicker">Account overview</div>
+            <h1 class="page-title">@Model.Name</h1>
+            <p class="page-subtitle">@Model.Email · Role: @Model.Role</p>
+        </div>
+        <div class="page-actions">
+            <a class="btn btn-primary" asp-controller="Resource" asp-action="Upload">Upload resource</a>
+            <a class="btn btn-outline-secondary" asp-controller="Resource" asp-action="Bookmarks">Open bookmarks</a>
+        </div>
+    </div>
+
+    <ul class="nav nav-tabs" id="profileTabs" role="tablist">
+        <li class="nav-item" role="presentation">
+            <button class="nav-link active" id="submissions-tab" data-bs-toggle="tab" data-bs-target="#submissions-pane" type="button" role="tab">
+                My submissions
+            </button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" id="bookmarks-tab" data-bs-toggle="tab" data-bs-target="#bookmarks-pane" type="button" role="tab">
+                My bookmarks
+            </button>
+        </li>
+    </ul>
+
+    <div class="tab-content">
+        <div class="tab-pane fade show active" id="submissions-pane" role="tabpanel" aria-labelledby="submissions-tab">
+            <div class="tab-pane-panel">
+                @if (!Model.UploadedResources.Any())
+                {
+                    <div class="empty-state">
+                        <h3 class="empty-state-title">No uploads yet.</h3>
+                        <p>Submit your first resource to start building a personal contribution history.</p>
+                    </div>
+                }
+                else
+                {
+                    <div class="table-card">
+                        <div class="table-responsive">
+                            <table class="table align-middle">
+                                <thead>
+                                <tr>
+                                    <th>Resource</th>
+                                    <th>Status</th>
+                                    <th>Uploaded</th>
+                                    <th class="text-end">Actions</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                @foreach (var item in Model.UploadedResources)
+                                {
+                                    <tr>
+                                        <td>
+                                            <span class="table-compact-title">@item.Title</span>
+                                            <div class="inline-actions">
+                                                <span class="@GetSubjectClass(item.Subject)">@item.Subject</span>
+                                                <span class="table-compact-subtitle">@item.Description</span>
+                                            </div>
+                                            @if (item.Status == ResourceStatus.Rejected && !string.IsNullOrWhiteSpace(item.RejectionReason))
+                                            {
+                                                <div class="text-danger mt-2">Reason: @item.RejectionReason</div>
+                                            }
+                                        </td>
+                                        <td>
+                                            <span class="badge @GetStatusClass(item.Status)">@item.Status</span>
+                                        </td>
+                                        <td>@item.UploadedAt.ToLocalTime().ToString("dd MMM yyyy")</td>
+                                        <td class="text-end">
+                                            <div class="inline-actions justify-content-end">
+                                                <a class="btn btn-outline-primary btn-sm" asp-controller="Resource" asp-action="Details" asp-route-id="@item.ResourceId">View</a>
+                                                @if (item.Status is ResourceStatus.Pending or ResourceStatus.Rejected)
+                                                {
+                                                    <a class="btn btn-outline-secondary btn-sm" asp-controller="Resource" asp-action="Edit" asp-route-id="@item.ResourceId">Edit</a>
+                                                }
+                                            </div>
+                                        </td>
+                                    </tr>
+                                }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+
+        <div class="tab-pane fade" id="bookmarks-pane" role="tabpanel" aria-labelledby="bookmarks-tab">
+            <div class="tab-pane-panel">
+                @if (!Model.BookmarkedResources.Any())
+                {
+                    <div class="empty-state">
+                        <h3 class="empty-state-title">No bookmarks yet.</h3>
+                        <p>Save resources from the details page and they will appear here.</p>
+                    </div>
+                }
+                else
+                {
+                    <div class="resource-grid">
+                        @foreach (var item in Model.BookmarkedResources)
+                        {
+                            <article class="resource-card">
+                                <div class="resource-card-top">
+                                    <span class="@GetSubjectClass(item.Subject)">@item.Subject</span>
+                                    <span class="micro-copy">Saved @(item.BookmarkedAt?.ToLocalTime().ToString("dd MMM yyyy") ?? "-")</span>
+                                </div>
+                                <div class="meta-row">
+                                    <span>@item.UploadedByName</span>
+                                    <span class="meta-dot"></span>
+                                    <span>@item.UploadedAt.ToLocalTime().ToString("dd MMM yyyy")</span>
+                                </div>
+                                <h2 class="resource-card-title">
+                                    @item.Title
+                                </h2>
+                                <p class="resource-summary">@item.Description</p>
+                                <div class="action-cluster">
+                                    <a class="btn btn-outline-primary btn-sm" asp-controller="Resource" asp-action="Details" asp-route-id="@item.ResourceId">View details</a>
+                                </div>
+                            </article>
+                        }
+                    </div>
+                }
+            </div>
+        </div>
+
+    </div>
+</section>

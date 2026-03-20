@@ -1,0 +1,121 @@
+@model IReadOnlyList<ResourceReportListItemViewModel>
+@{
+    ViewData["Title"] = "Reports";
+
+    string TimeAgo(DateTime utc)
+    {
+        var days = (int)(DateTime.UtcNow - utc).TotalDays;
+        var hours = (int)(DateTime.UtcNow - utc).TotalHours;
+        if (hours < 1)
+        {
+            return "just now";
+        }
+
+        if (hours < 24)
+        {
+            return $"{hours}h ago";
+        }
+
+        if (days == 1)
+        {
+            return "1 day ago";
+        }
+
+        return $"{days} days old";
+    }
+}
+
+<section class="admin-shell">
+    <nav class="admin-breadcrumb" aria-label="breadcrumb">
+        <a asp-controller="Admin" asp-action="Dashboard">Dashboard</a>
+        <span class="breadcrumb-sep">/</span>
+        <span>Reports</span>
+    </nav>
+
+    <div class="page-head">
+        <div>
+            <div class="section-kicker">Moderation reports</div>
+            <h1 class="page-title">Open reports</h1>
+            <p class="page-subtitle">Each report remains actionable from the table, but the visual treatment now matches the rest of the admin surfaces.</p>
+        </div>
+        <div class="page-actions">
+            <span class="micro-copy">@Model.Count unresolved reports</span>
+            <a class="btn btn-outline-secondary" asp-action="Dashboard">Back to dashboard</a>
+        </div>
+    </div>
+
+    <section class="table-card">
+        @if (!Model.Any())
+        {
+            <div class="card-body">
+                <div class="empty-state">
+                    <div class="empty-state-icon">&#x1F6E1;&#xFE0F;</div>
+                    <h3 class="empty-state-title">No open reports</h3>
+                    <p>All reported content has been reviewed and resolved.</p>
+                </div>
+            </div>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table align-middle">
+                    <thead>
+                    <tr>
+                        <th>Resource</th>
+                        <th>Reported by</th>
+                        <th>Reason</th>
+                        <th>Date</th>
+                        <th class="text-end">Action</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    @foreach (var report in Model.OrderByDescending(r => r.IsExpertReport).ThenByDescending(r => r.CreatedAt))
+                    {
+                        var reason = string.IsNullOrWhiteSpace(report.Reason) ? "No reason provided" : report.Reason;
+                        <tr class="@(report.IsExpertReport ? "table-danger" : "")">
+                            <td>
+                                <a class="table-compact-title" asp-controller="Admin" asp-action="Preview" asp-route-id="@report.ResourceId">@report.ResourceTitle</a>
+                                @if (report.IsExpertReport)
+                                {
+                                    <span class="badge bg-danger ms-2">Expert — Action Required</span>
+                                }
+                            </td>
+                            <td>@report.ReportedByName</td>
+                            <td>
+                                <span title="@reason">@(reason.Length > 120 ? reason[..120] + "..." : reason)</span>
+                            </td>
+                            <td>
+                                <span class="table-compact-title">@report.CreatedAt.ToLocalTime().ToString("dd MMM yyyy")</span>
+                                <span class="table-compact-subtitle">@TimeAgo(report.CreatedAt.ToUniversalTime())</span>
+                            </td>
+                            <td class="text-end">
+                                @if (report.IsExpertReport)
+                                {
+                                    <form asp-action="ExpertRemoveResource" method="post" class="inline-form">
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="id" value="@report.ReportId" />
+                                        <button class="btn btn-danger btn-sm" type="submit">Remove Resource</button>
+                                    </form>
+                                }
+                                else
+                                {
+                                    <form asp-action="ApproveReport" method="post" class="inline-form me-1">
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="id" value="@report.ReportId" />
+                                        <button class="btn btn-success btn-sm" type="submit">Approve Report</button>
+                                    </form>
+                                    <form asp-action="RejectReport" method="post" class="inline-form">
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="id" value="@report.ReportId" />
+                                        <button class="btn btn-secondary btn-sm" type="submit">Reject</button>
+                                    </form>
+                                }
+                            </td>
+                        </tr>
+                    }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </section>
+</section>

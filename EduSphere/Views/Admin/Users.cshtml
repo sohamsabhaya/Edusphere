@@ -1,0 +1,136 @@
+@model UserManagementViewModel
+@{
+    ViewData["Title"] = "Users";
+    var currentUserId = User.GetUserId();
+}
+
+<section class="admin-shell">
+    <nav class="admin-breadcrumb" aria-label="breadcrumb">
+        <a asp-controller="Admin" asp-action="Dashboard">Dashboard</a>
+        <span class="breadcrumb-sep">/</span>
+        <span>Users</span>
+    </nav>
+
+    <div class="page-head">
+        <div>
+            <div class="section-kicker">Account administration</div>
+            <h1 class="page-title">User management</h1>
+            <p class="page-subtitle">Only account activation and deactivation controls are available on this page.</p>
+        </div>
+        <div class="page-actions">
+            <span class="micro-copy">@Model.Users.Count accounts</span>
+            <a class="btn btn-outline-secondary" asp-action="Dashboard">Back to dashboard</a>
+        </div>
+    </div>
+
+    <section class="table-card">
+        <div class="card-body" style="padding: 0.9rem 1.2rem;">
+            <div class="d-flex align-items-center gap-2">
+                <input
+                    id="userSearch"
+                    type="text"
+                    class="form-control form-control-sm"
+                    placeholder="Filter by name or email..."
+                    style="max-width: 320px;"
+                    oninput="filterUsers(this.value)" />
+                <span id="userCount" class="micro-copy">@Model.Users.Count accounts</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="table-card">
+        @if (!Model.Users.Any())
+        {
+            <div class="card-body">
+                <div class="empty-state">
+                    <div class="empty-state-icon">&#x1F465;</div>
+                    <h3 class="empty-state-title">No users yet</h3>
+                    <p>Registered accounts will appear here once users sign up.</p>
+                </div>
+            </div>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table id="usersTable" class="table align-middle">
+                    <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Role</th>
+                        <th>Status</th>
+                        <th>Resources</th>
+                        <th>Joined</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    @foreach (var user in Model.Users)
+                    {
+                        <tr class="@(!user.IsActive ? "user-row-inactive" : null)">
+                            <td>
+                                <span class="table-compact-title">@user.Name</span>
+                                @if (currentUserId == user.UserId)
+                                {
+                                    <span class="table-compact-subtitle">Current account</span>
+                                }
+                            </td>
+                            <td>@user.Email</td>
+                            <td>
+                                <span class="badge text-bg-light border">@user.Role</span>
+                            </td>
+                            <td>
+                                <div class="list-stack">
+                                    <span class="badge @(user.IsActive ? "text-bg-success" : "text-bg-secondary")">@(user.IsActive ? "Active" : "Inactive")</span>
+                                    @if (currentUserId != user.UserId)
+                                    {
+                                        <form asp-action="ToggleActive" method="post" class="inline-form">
+                                            @Html.AntiForgeryToken()
+                                            <input type="hidden" name="userId" value="@user.UserId" />
+                                            <button class="btn btn-sm @(user.IsActive ? "btn-outline-danger" : "btn-outline-primary")" type="submit">
+                                                @(user.IsActive ? "Deactivate" : "Activate")
+                                            </button>
+                                        </form>
+                                    }
+                                    else
+                                    {
+                                        <span class="micro-copy text-muted">Current admin</span>
+                                    }
+                                </div>
+                            </td>
+                            <td>
+                                @if (user.UploadedResourceCount > 0)
+                                {
+                                    <a asp-controller="Admin" asp-action="Resources" asp-route-uploadedBy="@user.UserId" title="View resources by @user.Name">@user.UploadedResourceCount</a>
+                                }
+                                else
+                                {
+                                    <span class="text-muted">0</span>
+                                }
+                            </td>
+                            <td>@user.JoinDate.ToLocalTime().ToString("dd MMM yyyy")</td>
+                        </tr>
+                    }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </section>
+</section>
+
+@section Scripts {
+    <script>
+        function filterUsers(query) {
+            const q = query.toLowerCase().trim();
+            let visible = 0;
+            document.querySelectorAll('#usersTable tbody tr').forEach(row => {
+                const text = row.textContent.toLowerCase();
+                const show = !q || text.includes(q);
+                row.style.display = show ? '' : 'none';
+                if (show) {
+                    visible++;
+                }
+            });
+            document.getElementById('userCount').textContent = visible + ' account' + (visible !== 1 ? 's' : '');
+        }
+    </script>
+}

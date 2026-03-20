@@ -1,0 +1,42 @@
+@model IReadOnlyList<NotificationListItemViewModel>
+@{
+    ViewData["Title"] = "Notifications";
+}
+
+<section class="notification-shell">
+    <div class="page-head">
+        <div>
+            <div class="section-kicker">Inbox</div>
+            <h1 class="page-title">Notifications</h1>
+            <p class="page-subtitle">Unread states, moderation feedback, and activity messages now sit inside the same softer card language as the rest of the interface.</p>
+        </div>
+        <div class="page-actions">
+            <span class="micro-copy">@Model.Count messages</span>
+            <a class="btn btn-outline-secondary" asp-controller="Home" asp-action="Index">Back home</a>
+        </div>
+    </div>
+
+    <section class="notification-card">
+        @if (!Model.Any())
+        {
+            <div class="empty-state">
+                <h3 class="empty-state-title">No notifications yet.</h3>
+                <p>Approval updates, reports, and moderation messages will appear here.</p>
+            </div>
+        }
+        else
+        {
+            <div class="notification-list">
+                @foreach (var notification in Model)
+                {
+                    <article class="notification-item @(notification.WasUnread ? "notification-item-unread" : null)">
+                        <div class="comment-row">
+                            <div>@notification.Message</div>
+                            <div class="micro-copy">@notification.CreatedAt.ToLocalTime().ToString("dd MMM yyyy HH:mm")</div>
+                        </div>
+                    </article>
+                }
+            </div>
+        }
+    </section>
+</section>

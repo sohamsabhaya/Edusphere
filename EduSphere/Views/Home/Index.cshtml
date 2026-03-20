@@ -1,0 +1,144 @@
+@model IReadOnlyList<ResourceListItemViewModel>
+@{
+    ViewData["Title"] = "Home";
+
+    var featuredCount = Model.Count;
+
+    string GetSubjectClass(string subject)
+    {
+        var normalized = subject.Trim().ToLowerInvariant();
+        if (normalized.Contains("security") || normalized.Contains("database"))
+        {
+            return "subject-pill subject-coral";
+        }
+
+        if (normalized.Contains("ai") || normalized.Contains("machine") || normalized.Contains("data"))
+        {
+            return "subject-pill subject-indigo";
+        }
+
+        if (normalized.Contains("theory") || normalized.Contains("cloud") || normalized.Contains("devops"))
+        {
+            return "subject-pill subject-amber";
+        }
+
+        return "subject-pill";
+    }
+}
+
+<section class="hero-panel">
+    <div class="hero-grid">
+        <div class="hero-copy">
+            <span class="eyebrow">EduSphere academic resource recommender</span>
+            <h1 class="hero-title">Find <em>trusted learning resources</em> faster.</h1>
+            <p>Discover approved tutorials, notes, videos, and repositories shared by students and reviewed by the community.</p>
+            <div class="section-actions">
+                <a class="btn btn-primary" asp-controller="Resource" asp-action="Index">Explore Library</a>
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    <a class="btn btn-outline-secondary" asp-controller="Resource" asp-action="Upload">Upload a Resource</a>
+                }
+            </div>
+        </div>
+
+        <div class="hero-search-panel search-only">
+            <div>
+                <div class="hero-search-label">Search the approved resource collection</div>
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    <form asp-controller="Resource" asp-action="Index" method="get" class="hero-search">
+                        <span class="hero-search-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <circle cx="11" cy="11" r="7"></circle>
+                                <path d="m20 20-3.2-3.2"></path>
+                            </svg>
+                        </span>
+                        <input type="text" name="q" placeholder="Search by title, subject, or keyword" />
+                        <button type="submit" class="btn btn-primary btn-lg">Search</button>
+                    </form>
+                }
+                else
+                {
+                    <div class="alert alert-secondary mb-3" role="alert">
+                        Login to search the library and access full resource filters.
+                    </div>
+                    <div class="d-flex gap-2 flex-wrap">
+                        <a class="btn btn-primary btn-lg" asp-controller="Account" asp-action="Login">Login</a>
+                        <a class="btn btn-outline-secondary btn-lg" asp-controller="Account" asp-action="Register">Register</a>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="page-head">
+    <div>
+        <div class="section-kicker">Trending now</div>
+        <h2 class="section-title">Discover what students keep opening.</h2>
+        <p class="section-subtitle">These resources are ranked by popularity score, views, ratings, and bookmarks.</p>
+    </div>
+    <div class="page-actions">
+        <span class="micro-copy">@featuredCount featured items</span>
+        <a asp-controller="Resource" asp-action="Index" class="btn btn-outline-secondary btn-sm">View full library</a>
+    </div>
+</section>
+
+@if (!Model.Any())
+{
+    <section class="empty-state">
+        <h3 class="empty-state-title">No approved resources yet.</h3>
+        <p>Once resources are approved, they will surface here with the new library layout.</p>
+    </section>
+}
+else
+{
+    <section class="resource-grid @(User.Identity?.IsAuthenticated != true ? "blurred-page" : "")">
+        @foreach (var item in Model)
+        {
+            var filledStars = (int)Math.Round(item.AverageRating, MidpointRounding.AwayFromZero);
+
+            <article class="resource-card">
+                <div class="resource-card-top">
+                    <span class="@GetSubjectClass(item.Subject)">@item.Subject</span>
+                    <span class="micro-copy">Score @item.PopularityScore.ToString("0.0")</span>
+                </div>
+
+                <div class="meta-row">
+                    <span>Uploaded by @item.UploadedByName</span>
+                    <span class="meta-dot"></span>
+                    <span>@item.UploadedAt.ToLocalTime().ToString("dd MMM yyyy")</span>
+                </div>
+
+                <h3 class="resource-card-title">
+                    @item.Title
+                    @if(item.IsExpertReviewed){<span class="resource-status-badge resource-status-badge-expert ms-1">Expert Reviewed</span>}
+                    @if(item.PendingExpertReview && !item.IsExpertReviewed){<span class="resource-status-badge resource-status-badge-pending ms-1">Pending Expert Review</span>}
+                </h3>
+                <p class="resource-summary">@item.Description</p>
+
+                <div class="resource-card-foot">
+                    <div class="rating-strip">
+                        <div class="star-row" aria-label="Rating @item.AverageRating.ToString("0.0") out of 5">
+                            @for (var i = 1; i <= 5; i++)
+                            {
+                                <span class="@(i > filledStars ? "is-empty" : null)">&#9733;</span>
+                            }
+                        </div>
+                        <span class="rating-value">@item.AverageRating.ToString("0.0") rating</span>
+                    </div>
+
+                    <div class="card-stat-row">
+                        <span class="card-nums">@item.Views views</span>
+                        <span class="card-nums">@item.BookmarkCount bookmarks</span>
+                    </div>
+
+                    <div class="action-cluster">
+                        <a class="btn btn-outline-primary btn-sm" asp-controller="Resource" asp-action="Details" asp-route-id="@item.ResourceId">Open</a>
+                        <a class="btn btn-outline-secondary btn-sm" href="@item.Url" target="_blank" rel="noopener">Visit source</a>
+                    </div>
+                </div>
+            </article>
+        }
+    </section>
+}

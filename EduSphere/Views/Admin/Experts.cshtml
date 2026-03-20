@@ -1,0 +1,80 @@
+@model IReadOnlyList<EduSphere.ViewModels.ExpertApplicationViewModel>
+@{
+    ViewData["Title"] = "Expert Applications";
+}
+
+<section class="admin-shell">
+    <nav class="admin-breadcrumb" aria-label="breadcrumb">
+        <a asp-controller="Admin" asp-action="Dashboard">Dashboard</a>
+        <span class="breadcrumb-sep">/</span>
+        <span>Expert Applications</span>
+    </nav>
+
+    <div class="page-head">
+        <div>
+            <div class="section-kicker">Manage users</div>
+            <h1 class="page-title">Pending Expert Applications</h1>
+            <p class="page-subtitle">Review expert applications. Approved experts can moderate content and their ratings hold more weight.</p>
+        </div>
+        <div class="page-actions">
+            <span class="micro-copy">@Model.Count pending applications</span>
+            <a class="btn btn-outline-secondary" asp-action="Dashboard">Back to dashboard</a>
+        </div>
+    </div>
+
+    <section class="table-card">
+        @if (!Model.Any())
+        {
+            <div class="card-body">
+                <div class="empty-state">
+                    <div class="empty-state-icon">&#x1F46A;</div>
+                    <h3 class="empty-state-title">No pending applications</h3>
+                    <p>There are no expert applications waiting for review right now.</p>
+                </div>
+            </div>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table align-middle">
+                    <thead>
+                    <tr>
+                        <th>Applicant</th>
+                        <th>Subjects</th>
+                        <th>Credentials</th>
+                        <th class="text-end">Action</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    @foreach (var app in Model)
+                    {
+                        <tr>
+                            <td>
+                                <div class="table-compact-title">@app.Name</div>
+                                <div class="table-compact-subtitle">@app.Email</div>
+                            </td>
+                            <td>@app.SubjectsAppliedFor</td>
+                            <td>
+                                <span title="@app.CredentialDescription">@(app.CredentialDescription.Length > 100 ? app.CredentialDescription[..100] + "..." : (string.IsNullOrWhiteSpace(app.CredentialDescription) ? "No description provided" : app.CredentialDescription))</span>
+                            </td>
+                            <td class="text-end">
+                                <form asp-action="ApproveExpert" method="post" class="inline-form me-1">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="userId" value="@app.UserId" />
+                                    <button class="btn btn-success btn-sm" type="submit">Approve</button>
+                                </form>
+                                <form asp-action="RejectExpert" method="post" class="inline-form">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="userId" value="@app.UserId" />
+                                    <button class="btn btn-danger btn-sm" type="submit">Reject</button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </section>
+</section>
+

@@ -1,0 +1,60 @@
+@model LoginViewModel
+@{
+    ViewData["Title"] = "Login";
+}
+
+<section class="auth-shell">
+    <aside class="auth-aside">
+        <div class="auth-kicker">EduSphere access</div>
+        <h1 class="auth-title">Continue your <em>academic learning journey</em>.</h1>
+        <p class="muted-copy">Sign in to upload resources, bookmark useful material, rate content, and track moderation updates in one place.</p>
+
+        <div class="auth-feature-list">
+            <div class="auth-feature">
+                <strong>Saved library</strong>
+                <span>Pick up from your bookmarked resources without losing context.</span>
+            </div>
+            <div class="auth-feature">
+                <strong>Submission tracking</strong>
+                <span>Review pending, approved, or rejected uploads from one profile page.</span>
+            </div>
+            <div class="auth-feature">
+                <strong>Smrt alerts</strong>
+                <span>Notifications and report states stay visible from the shared navigation.</span>
+            </div>
+        </div>
+    </aside>
+
+    <section class="auth-card">
+        <div class="section-kicker">Sign in</div>
+        <h2 class="section-title">Login to EduSphere</h2>
+        <p class="section-subtitle">Use the same account you registered with to continue into the resource library.</p>
+
+        <form asp-action="Login" method="post" class="form-grid">
+            @Html.AntiForgeryToken()
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div>
+                <label asp-for="Email" class="form-label"></label>
+                <input asp-for="Email" class="form-control" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+
+            <div>
+                <label asp-for="Password" class="form-label"></label>
+                <input asp-for="Password" class="form-control" />
+                <span asp-validation-for="Password" class="text-danger"></span>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Login</button>
+                <a asp-action="Register" class="btn btn-outline-secondary">Create account</a>
+            </div>
+        </form>
+    </section>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
+

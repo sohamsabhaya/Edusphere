@@ -1,0 +1,269 @@
+@model ResourceIndexViewModel
+@{
+    ViewData["Title"] = "Resources";
+    var subjects = Model.Subjects;
+    var selectedSubject = Model.SelectedSubject;
+    var query = Model.Query;
+    var pagination = Model.Pagination;
+    var totalPages = pagination.TotalPages;
+    var startPage = Math.Max(1, pagination.PageNumber - 2);
+    var endPage = Math.Min(totalPages, startPage + 4);
+    startPage = Math.Max(1, endPage - 4);
+
+    string GetSubjectClass(string subject)
+    {
+        var normalized = subject.Trim().ToLowerInvariant();
+        if (normalized.Contains("security") || normalized.Contains("database"))
+        {
+            return "subject-pill subject-coral";
+        }
+
+        if (normalized.Contains("ai") || normalized.Contains("machine") || normalized.Contains("data"))
+        {
+            return "subject-pill subject-indigo";
+        }
+
+        if (normalized.Contains("theory") || normalized.Contains("cloud") || normalized.Contains("devops"))
+        {
+            return "subject-pill subject-amber";
+        }
+
+        return "subject-pill";
+    }
+}
+
+<section class="hero-panel">
+    <div class="hero-grid">
+        <div class="hero-copy">
+            <span class="eyebrow">Academic resource library</span>
+            <h1 class="hero-title">Find <em>approved study resources</em> quickly.</h1>
+            <p>Search by keyword, filter by subject, and open detailed resource pages to review ratings, bookmarks, and comments.</p>
+            <div class="section-actions">
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    <a asp-action="Upload" class="btn btn-primary">
+                        <i class="bi bi-upload me-1" aria-hidden="true"></i>
+                        Upload resource
+                    </a>
+                }
+                <a asp-controller="Home" asp-action="Index" class="btn btn-outline-secondary">
+                    <i class="bi bi-house-door me-1" aria-hidden="true"></i>
+                    Back home
+                </a>
+            </div>
+        </div>
+
+        <div class="hero-search-panel search-only">
+            <div>
+                <div class="hero-search-label">Search resources</div>
+                <form method="get" class="form-grid">
+                    <input type="text" class="form-control" name="q" value="@query" placeholder="Search resources, topics, or keywords" />
+                    <select class="form-select" name="subject">
+                        <option value="">All subjects</option>
+                        @foreach (var subject in subjects)
+                        {
+                            if (subject == selectedSubject)
+                            {
+                                <option selected value="@subject">@subject</option>
+                            }
+                            else
+                            {
+                                <option value="@subject">@subject</option>
+                            }
+                        }
+                    </select>
+                    <input type="hidden" name="pageSize" value="@pagination.PageSize" />
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-funnel-fill me-1" aria-hidden="true"></i>
+                        Apply filters
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+@if (subjects.Any())
+{
+    <section class="chip-bar">
+        <a class="filter-chip @(string.IsNullOrWhiteSpace(selectedSubject) ? "is-active" : null)"
+           asp-action="Index"
+           asp-route-q="@query"
+           asp-route-page="1"
+           asp-route-pageSize="@pagination.PageSize">
+            All subjects
+        </a>
+        @foreach (var subject in subjects)
+        {
+            <a class="filter-chip @(subject == selectedSubject ? "is-active" : null)"
+               asp-action="Index"
+               asp-route-subject="@subject"
+               asp-route-q="@query"
+               asp-route-page="1"
+               asp-route-pageSize="@pagination.PageSize">
+                @subject
+            </a>
+        }
+    </section>
+}
+
+<section class="page-head">
+    <div>
+        <div class="section-kicker">Resource list</div>
+        <h2 class="section-title">Results matching your filters.</h2>
+        <p class="section-subtitle">Each card highlights title, uploader, ratings, bookmarks, views, and source link for quick evaluation.</p>
+    </div>
+    <div class="page-actions">
+        <span class="micro-copy">Query: @(string.IsNullOrWhiteSpace(query) ? "none" : query)</span>
+        <span class="micro-copy">Subject: @(string.IsNullOrWhiteSpace(selectedSubject) ? "all" : selectedSubject)</span>
+        <span class="micro-copy">Page @pagination.PageNumber / @pagination.TotalPages</span>
+    </div>
+</section>
+
+@if (!Model.Resources.Any())
+{
+    <section class="empty-state">
+        <h3 class="empty-state-title">No resources match these filters.</h3>
+        <p>Adjust the search term or clear the subject filter to broaden the library results.</p>
+    </section>
+}
+else
+{
+    <section class="resource-grid">
+        @foreach (var item in Model.Resources)
+        {
+            var filledStars = (int)Math.Round(item.AverageRating, MidpointRounding.AwayFromZero);
+
+            <article class="resource-card">
+                <div class="resource-card-top">
+                    <span class="@GetSubjectClass(item.Subject)">@item.Subject</span>
+                    <span class="micro-copy">Score @item.PopularityScore.ToString("0.0")</span>
+                </div>
+
+                <div class="meta-row">
+                    <span>@item.UploadedByName</span>
+                    <span class="meta-dot"></span>
+                    <span>@item.UploadedAt.ToLocalTime().ToString("dd MMM yyyy")</span>
+                </div>
+
+                <h2 class="resource-card-title">
+                    @item.Title
+                    @if (item.IsExpertReviewed)
+                    {
+                        <span class="resource-status-badge resource-status-badge-expert ms-1">Expert Reviewed</span>
+                    }
+                    @if (item.PendingExpertReview && !item.IsExpertReviewed)
+                    {
+                        <span class="resource-status-badge resource-status-badge-pending ms-1">Pending Expert Review</span>
+                    }
+                </h2>
+                <p class="resource-summary">@item.Description</p>
+
+                <div class="resource-card-foot">
+                    <div class="rating-strip">
+                        <div class="star-row" aria-label="Rating @item.AverageRating.ToString("0.0") out of 5">
+                            @for (var i = 1; i <= 5; i++)
+                            {
+                                <span class="@(i > filledStars ? "is-empty" : null)">&#9733;</span>
+                            }
+                        </div>
+                        <span class="rating-value">@item.AverageRating.ToString("0.0") rating</span>
+                    </div>
+
+                    <div class="card-stat-row">
+                        <span class="card-nums">
+                            <i class="bi bi-bookmark-heart me-1" aria-hidden="true"></i>
+                            @item.BookmarkCount bookmarks
+                        </span>
+                        <span class="card-nums">
+                            <i class="bi bi-eye me-1" aria-hidden="true"></i>
+                            @item.Views views
+                        </span>
+                    </div>
+
+                    <div class="action-cluster">
+                        <a class="btn btn-outline-primary btn-sm" asp-action="Details" asp-route-id="@item.ResourceId">
+                            <i class="bi bi-eye me-1" aria-hidden="true"></i>
+                            View details
+                        </a>
+                        <a class="btn btn-outline-secondary btn-sm" href="@item.Url" target="_blank" rel="noopener">
+                            <i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>
+                            Visit link
+                        </a>
+                    </div>
+                </div>
+            </article>
+        }
+    </section>
+
+    @if (totalPages > 1)
+    {
+        <nav class="resource-pagination" aria-label="Resource pagination">
+            <div class="resource-pagination-summary">
+                <i class="bi bi-collection" aria-hidden="true"></i>
+                Showing @pagination.StartItemIndex-@pagination.EndItemIndex of @pagination.TotalItems resources
+            </div>
+            <ul class="pagination pagination-sm mb-0">
+                <li class="page-item @(pagination.HasPreviousPage ? null : "disabled")">
+                    <a class="page-link"
+                       asp-action="Index"
+                       asp-route-page="1"
+                       asp-route-pageSize="@pagination.PageSize"
+                       asp-route-subject="@selectedSubject"
+                       asp-route-q="@query"
+                       aria-label="First page">
+                        <i class="bi bi-chevron-double-left" aria-hidden="true"></i>
+                    </a>
+                </li>
+                <li class="page-item @(pagination.HasPreviousPage ? null : "disabled")">
+                    <a class="page-link"
+                       asp-action="Index"
+                       asp-route-page="@(pagination.PageNumber - 1)"
+                       asp-route-pageSize="@pagination.PageSize"
+                       asp-route-subject="@selectedSubject"
+                       asp-route-q="@query"
+                       aria-label="Previous page">
+                        <i class="bi bi-chevron-left" aria-hidden="true"></i>
+                    </a>
+                </li>
+
+                @for (var pageNumber = startPage; pageNumber <= endPage; pageNumber++)
+                {
+                    <li class="page-item @(pageNumber == pagination.PageNumber ? "active" : null)">
+                        <a class="page-link"
+                           asp-action="Index"
+                           asp-route-page="@pageNumber"
+                           asp-route-pageSize="@pagination.PageSize"
+                           asp-route-subject="@selectedSubject"
+                           asp-route-q="@query">
+                            @pageNumber
+                        </a>
+                    </li>
+                }
+
+                <li class="page-item @(pagination.HasNextPage ? null : "disabled")">
+                    <a class="page-link"
+                       asp-action="Index"
+                       asp-route-page="@(pagination.PageNumber + 1)"
+                       asp-route-pageSize="@pagination.PageSize"
+                       asp-route-subject="@selectedSubject"
+                       asp-route-q="@query"
+                       aria-label="Next page">
+                        <i class="bi bi-chevron-right" aria-hidden="true"></i>
+                    </a>
+                </li>
+                <li class="page-item @(pagination.HasNextPage ? null : "disabled")">
+                    <a class="page-link"
+                       asp-action="Index"
+                       asp-route-page="@pagination.TotalPages"
+                       asp-route-pageSize="@pagination.PageSize"
+                       asp-route-subject="@selectedSubject"
+                       asp-route-q="@query"
+                       aria-label="Last page">
+                        <i class="bi bi-chevron-double-right" aria-hidden="true"></i>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    }
+}

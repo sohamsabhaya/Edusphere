@@ -1,0 +1,1388 @@
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (5ms) [Parameters=[], CommandType='Text', CommandTimeout='120']
+      SELECT 1 FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_SCHEMA='edusphere' AND TABLE_NAME='__EFMigrationsHistory';
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='120']
+      SELECT 1 FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_SCHEMA='edusphere' AND TABLE_NAME='__EFMigrationsHistory';
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='120']
+      SELECT `MigrationId`, `ProductVersion`
+      FROM `__EFMigrationsHistory`
+      ORDER BY `MigrationId`;
+info: Microsoft.EntityFrameworkCore.Migrations[20405]
+      No migrations were applied. The database is already up to date.
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (21ms) [Parameters=[], CommandType='Text', CommandTimeout='120']
+      SELECT DATA_TYPE
+      FROM INFORMATION_SCHEMA.COLUMNS
+      WHERE TABLE_SCHEMA = DATABASE()
+        AND TABLE_NAME = 'Users'
+        AND COLUMN_NAME = 'JoinedAt'
+      LIMIT 1;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (8ms) [Parameters=[], CommandType='Text', CommandTimeout='120']
+      SELECT DATA_TYPE
+      FROM INFORMATION_SCHEMA.COLUMNS
+      WHERE TABLE_SCHEMA = DATABASE()
+        AND TABLE_NAME = 'Resources'
+        AND COLUMN_NAME = 'UploadedAt'
+      LIMIT 1;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (7ms) [Parameters=[], CommandType='Text', CommandTimeout='120']
+      SELECT DATA_TYPE
+      FROM INFORMATION_SCHEMA.COLUMNS
+      WHERE TABLE_SCHEMA = DATABASE()
+        AND TABLE_NAME = 'Bookmarks'
+        AND COLUMN_NAME = 'CreatedAt'
+      LIMIT 1;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (5ms) [Parameters=[], CommandType='Text', CommandTimeout='120']
+      SELECT DATA_TYPE
+      FROM INFORMATION_SCHEMA.COLUMNS
+      WHERE TABLE_SCHEMA = DATABASE()
+        AND TABLE_NAME = 'Comments'
+        AND COLUMN_NAME = 'CreatedAt'
+      LIMIT 1;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (7ms) [Parameters=[], CommandType='Text', CommandTimeout='120']
+      SELECT DATA_TYPE
+      FROM INFORMATION_SCHEMA.COLUMNS
+      WHERE TABLE_SCHEMA = DATABASE()
+        AND TABLE_NAME = 'Notifications'
+        AND COLUMN_NAME = 'CreatedAt'
+      LIMIT 1;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (6ms) [Parameters=[], CommandType='Text', CommandTimeout='120']
+      SELECT DATA_TYPE
+      FROM INFORMATION_SCHEMA.COLUMNS
+      WHERE TABLE_SCHEMA = DATABASE()
+        AND TABLE_NAME = 'ResourceReports'
+        AND COLUMN_NAME = 'CreatedAt'
+      LIMIT 1;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='120']
+      SELECT EXISTS (
+          SELECT 1
+          FROM `Users` AS `u`)
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='120']
+      SELECT `u`.`Email`
+      FROM `Users` AS `u`
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='120']
+      SELECT `u`.`Email`, `u`.`Name`
+      FROM `Users` AS `u`
+      WHERE `u`.`Email` IN ('jenil.vasoya.admin@edusphere.edu', 'meet.akbari.student@edusphere.edu', 'divyang.gujarati.student@edusphere.edu', 'pal.miyani.student@edusphere.edu', 'namra.kevadiya.student@edusphere.edu', 'raj.donga.student@edusphere.edu', 'dhruv.nasita.expert@edusphere.edu', 'fenil.ribadiya.expert@edusphere.edu', 'smit.nakrani.expert@edusphere.edu')
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='120']
+      SELECT `s`.`Name`
+      FROM `Subjects` AS `s`
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='120']
+      SELECT COUNT(*)
+      FROM `Resources` AS `r`
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='120']
+      SELECT `u`.`UserId`, `u`.`CredentialDescription`, `u`.`Email`, `u`.`IsActive`, `u`.`IsApprovedExpert`, `u`.`IsDeactivated`, `u`.`JoinedAt`, `u`.`Name`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UnderReviewCount`, `u`.`WarningCount`
+      FROM `Users` AS `u`
+      WHERE `u`.`JoinedAt` = TIMESTAMP '0001-01-01 00:00:00'
+info: Microsoft.Hosting.Lifetime[14]
+      Now listening on: http://127.0.0.1:5000
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Production
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: D:\edusphere\EduSphere
+warn: Microsoft.AspNetCore.HttpsPolicy.HttpsRedirectionMiddleware[3]
+      Failed to determine the https port for redirect.
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (61ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT `u`.`UserId`, `u`.`CredentialDescription`, `u`.`Email`, `u`.`IsActive`, `u`.`IsApprovedExpert`, `u`.`IsDeactivated`, `u`.`JoinedAt`, `u`.`Name`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UnderReviewCount`, `u`.`WarningCount`
+      FROM `Users` AS `u`
+      WHERE `u`.`UserId` = @__userId_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT `n`.`NotificationId`, `n`.`CreatedAt`, `n`.`IsRead`, `n`.`Message`, `n`.`UserId`
+      FROM `Notifications` AS `n`
+      WHERE (`n`.`UserId` = @__userId_0) AND NOT (`n`.`IsRead`)
+      ORDER BY `n`.`CreatedAt` DESC
+warn: Microsoft.EntityFrameworkCore.Query[20504]
+      Compiling a query which loads related collections for more than one collection navigation, either via 'Include' or through projection, but no 'QuerySplittingBehavior' has been configured. By default, Entity Framework will use 'QuerySplittingBehavior.SingleQuery', which can potentially result in slow query performance. See https://go.microsoft.com/fwlink/?linkid=2134277 for more information. To identify the query that's triggering this warning call 'ConfigureWarnings(w => w.Throw(RelationalEventId.MultipleCollectionIncludeWarning))'.
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (36ms) [Parameters=[], CommandType='Text', CommandTimeout='120']
+      SELECT `r`.`ResourceId`, `r`.`ApprovedReportCount`, `r`.`Description`, `r`.`PendingExpertReview`, `r`.`RejectionReason`, `r`.`ReportWarningIssued`, `r`.`Score`, `r`.`Status`, `r`.`Subject`, `r`.`Title`, `r`.`UnderReview`, `r`.`UnderReviewCount`, `r`.`UploadedAt`, `r`.`UploadedBy`, `r`.`Url`, `r`.`Views`, `u`.`UserId`, `u`.`CredentialDescription`, `u`.`Email`, `u`.`IsActive`, `u`.`IsApprovedExpert`, `u`.`IsDeactivated`, `u`.`JoinedAt`, `u`.`Name`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UnderReviewCount`, `u`.`WarningCount`, `r0`.`RatingId`, `r0`.`IsExpert`, `r0`.`RatingValue`, `r0`.`ResourceId`, `r0`.`UserId`, `b`.`BookmarkId`, `b`.`CreatedAt`, `b`.`ResourceId`, `b`.`UserId`
+      FROM `Resources` AS `r`
+      INNER JOIN `Users` AS `u` ON `r`.`UploadedBy` = `u`.`UserId`
+      LEFT JOIN `Ratings` AS `r0` ON `r`.`ResourceId` = `r0`.`ResourceId`
+      LEFT JOIN `Bookmarks` AS `b` ON `r`.`ResourceId` = `b`.`ResourceId`
+      WHERE `r`.`Status` = 'Approved'
+      ORDER BY `r`.`ResourceId`, `u`.`UserId`, `r0`.`RatingId`
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT `u`.`UserId`, `u`.`CredentialDescription`, `u`.`Email`, `u`.`IsActive`, `u`.`IsApprovedExpert`, `u`.`IsDeactivated`, `u`.`JoinedAt`, `u`.`Name`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UnderReviewCount`, `u`.`WarningCount`
+      FROM `Users` AS `u`
+      WHERE `u`.`UserId` = @__userId_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@__normalizedEmail_0='?' (Size = 100)], CommandType='Text', CommandTimeout='120']
+      SELECT `u`.`UserId`, `u`.`CredentialDescription`, `u`.`Email`, `u`.`IsActive`, `u`.`IsApprovedExpert`, `u`.`IsDeactivated`, `u`.`JoinedAt`, `u`.`Name`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UnderReviewCount`, `u`.`WarningCount`
+      FROM `Users` AS `u`
+      WHERE `u`.`Email` = @__normalizedEmail_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT `u`.`UserId`, `u`.`CredentialDescription`, `u`.`Email`, `u`.`IsActive`, `u`.`IsApprovedExpert`, `u`.`IsDeactivated`, `u`.`JoinedAt`, `u`.`Name`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UnderReviewCount`, `u`.`WarningCount`
+      FROM `Users` AS `u`
+      WHERE `u`.`UserId` = @__userId_0
+      LIMIT 1
+warn: Microsoft.EntityFrameworkCore.Query[20504]
+      Compiling a query which loads related collections for more than one collection navigation, either via 'Include' or through projection, but no 'QuerySplittingBehavior' has been configured. By default, Entity Framework will use 'QuerySplittingBehavior.SingleQuery', which can potentially result in slow query performance. See https://go.microsoft.com/fwlink/?linkid=2134277 for more information. To identify the query that's triggering this warning call 'ConfigureWarnings(w => w.Throw(RelationalEventId.MultipleCollectionIncludeWarning))'.
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (22ms) [Parameters=[], CommandType='Text', CommandTimeout='120']
+      SELECT `r`.`ResourceId`, `r`.`ApprovedReportCount`, `r`.`Description`, `r`.`PendingExpertReview`, `r`.`RejectionReason`, `r`.`ReportWarningIssued`, `r`.`Score`, `r`.`Status`, `r`.`Subject`, `r`.`Title`, `r`.`UnderReview`, `r`.`UnderReviewCount`, `r`.`UploadedAt`, `r`.`UploadedBy`, `r`.`Url`, `r`.`Views`, `u`.`UserId`, `u`.`CredentialDescription`, `u`.`Email`, `u`.`IsActive`, `u`.`IsApprovedExpert`, `u`.`IsDeactivated`, `u`.`JoinedAt`, `u`.`Name`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UnderReviewCount`, `u`.`WarningCount`, `r0`.`RatingId`, `r0`.`IsExpert`, `r0`.`RatingValue`, `r0`.`ResourceId`, `r0`.`UserId`, `b`.`BookmarkId`, `b`.`CreatedAt`, `b`.`ResourceId`, `b`.`UserId`
+      FROM `Resources` AS `r`
+      INNER JOIN `Users` AS `u` ON `r`.`UploadedBy` = `u`.`UserId`
+      LEFT JOIN `Ratings` AS `r0` ON `r`.`ResourceId` = `r0`.`ResourceId`
+      LEFT JOIN `Bookmarks` AS `b` ON `r`.`ResourceId` = `b`.`ResourceId`
+      WHERE `r`.`Status` = 'Pending'
+      ORDER BY `r`.`UploadedAt` DESC, `r`.`ResourceId`, `u`.`UserId`, `r0`.`RatingId`
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='120']
+      SELECT COUNT(*)
+      FROM `Users` AS `u`
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='120']
+      SELECT COUNT(*)
+      FROM `Resources` AS `r`
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='120']
+      SELECT COUNT(*)
+      FROM `ResourceReports` AS `r`
+      WHERE NOT (`r`.`IsResolved`)
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__currentUserId_Value_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT COUNT(*)
+      FROM `Notifications` AS `n`
+      WHERE (`n`.`UserId` = @__currentUserId_Value_0) AND NOT (`n`.`IsRead`)
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='120']
+      SELECT COUNT(*)
+      FROM `ResourceReports` AS `r`
+      WHERE NOT (`r`.`IsResolved`)
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__currentUserId_Value_0='?' (DbType = Int32), @__p_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT `n`.`NotificationId`, `n`.`CreatedAt`, `n`.`IsRead`, `n`.`Message`, `n`.`UserId`
+      FROM `Notifications` AS `n`
+      WHERE (`n`.`UserId` = @__currentUserId_Value_0) AND NOT (`n`.`IsRead`)
+      ORDER BY `n`.`CreatedAt` DESC
+      LIMIT @__p_1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT `u`.`UserId`, `u`.`CredentialDescription`, `u`.`Email`, `u`.`IsActive`, `u`.`IsApprovedExpert`, `u`.`IsDeactivated`, `u`.`JoinedAt`, `u`.`Name`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UnderReviewCount`, `u`.`WarningCount`
+      FROM `Users` AS `u`
+      WHERE `u`.`UserId` = @__userId_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='120']
+      SELECT `r`.`ReportId`, `r`.`ResourceId`, `r0`.`Title` AS `ResourceTitle`, `u`.`Name` AS `ReportedByName`, `r`.`Reason`, `r`.`CreatedAt`, `r`.`IsExpertReport`
+      FROM `ResourceReports` AS `r`
+      INNER JOIN `Resources` AS `r0` ON `r`.`ResourceId` = `r0`.`ResourceId`
+      INNER JOIN `Users` AS `u` ON `r`.`ReportedByUserId` = `u`.`UserId`
+      WHERE NOT (`r`.`IsResolved`)
+      ORDER BY `r`.`CreatedAt` DESC
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__currentUserId_Value_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT COUNT(*)
+      FROM `Notifications` AS `n`
+      WHERE (`n`.`UserId` = @__currentUserId_Value_0) AND NOT (`n`.`IsRead`)
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='120']
+      SELECT COUNT(*)
+      FROM `ResourceReports` AS `r`
+      WHERE NOT (`r`.`IsResolved`)
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__currentUserId_Value_0='?' (DbType = Int32), @__p_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT `n`.`NotificationId`, `n`.`CreatedAt`, `n`.`IsRead`, `n`.`Message`, `n`.`UserId`
+      FROM `Notifications` AS `n`
+      WHERE (`n`.`UserId` = @__currentUserId_Value_0) AND NOT (`n`.`IsRead`)
+      ORDER BY `n`.`CreatedAt` DESC
+      LIMIT @__p_1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT `u`.`UserId`, `u`.`CredentialDescription`, `u`.`Email`, `u`.`IsActive`, `u`.`IsApprovedExpert`, `u`.`IsDeactivated`, `u`.`JoinedAt`, `u`.`Name`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UnderReviewCount`, `u`.`WarningCount`
+      FROM `Users` AS `u`
+      WHERE `u`.`UserId` = @__userId_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT `n`.`NotificationId`, `n`.`CreatedAt`, `n`.`IsRead`, `n`.`Message`, `n`.`UserId`
+      FROM `Notifications` AS `n`
+      WHERE (`n`.`UserId` = @__userId_0) AND NOT (`n`.`IsRead`)
+      ORDER BY `n`.`CreatedAt` DESC
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT `u`.`UserId`, `u`.`CredentialDescription`, `u`.`Email`, `u`.`IsActive`, `u`.`IsApprovedExpert`, `u`.`IsDeactivated`, `u`.`JoinedAt`, `u`.`Name`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UnderReviewCount`, `u`.`WarningCount`
+      FROM `Users` AS `u`
+      WHERE `u`.`UserId` = @__userId_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='120']
+      SELECT `r`.`ReportId`, `r`.`ResourceId`, `r0`.`Title` AS `ResourceTitle`, `u`.`Name` AS `ReportedByName`, `r`.`Reason`, `r`.`CreatedAt`, `r`.`IsExpertReport`
+      FROM `ResourceReports` AS `r`
+      INNER JOIN `Resources` AS `r0` ON `r`.`ResourceId` = `r0`.`ResourceId`
+      INNER JOIN `Users` AS `u` ON `r`.`ReportedByUserId` = `u`.`UserId`
+      WHERE NOT (`r`.`IsResolved`)
+      ORDER BY `r`.`CreatedAt` DESC
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__currentUserId_Value_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT COUNT(*)
+      FROM `Notifications` AS `n`
+      WHERE (`n`.`UserId` = @__currentUserId_Value_0) AND NOT (`n`.`IsRead`)
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='120']
+      SELECT COUNT(*)
+      FROM `ResourceReports` AS `r`
+      WHERE NOT (`r`.`IsResolved`)
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__currentUserId_Value_0='?' (DbType = Int32), @__p_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT `n`.`NotificationId`, `n`.`CreatedAt`, `n`.`IsRead`, `n`.`Message`, `n`.`UserId`
+      FROM `Notifications` AS `n`
+      WHERE (`n`.`UserId` = @__currentUserId_Value_0) AND NOT (`n`.`IsRead`)
+      ORDER BY `n`.`CreatedAt` DESC
+      LIMIT @__p_1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT `u`.`UserId`, `u`.`CredentialDescription`, `u`.`Email`, `u`.`IsActive`, `u`.`IsApprovedExpert`, `u`.`IsDeactivated`, `u`.`JoinedAt`, `u`.`Name`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UnderReviewCount`, `u`.`WarningCount`
+      FROM `Users` AS `u`
+      WHERE `u`.`UserId` = @__userId_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT `u`.`UserId`, `u`.`CredentialDescription`, `u`.`Email`, `u`.`IsActive`, `u`.`IsApprovedExpert`, `u`.`IsDeactivated`, `u`.`JoinedAt`, `u`.`Name`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UnderReviewCount`, `u`.`WarningCount`
+      FROM `Users` AS `u`
+      WHERE `u`.`UserId` = @__userId_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT `u`.`UserId`, `u`.`CredentialDescription`, `u`.`Email`, `u`.`IsActive`, `u`.`IsApprovedExpert`, `u`.`IsDeactivated`, `u`.`JoinedAt`, `u`.`Name`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UnderReviewCount`, `u`.`WarningCount`
+      FROM `Users` AS `u`
+      WHERE `u`.`UserId` = @__userId_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT `u`.`UserId`, `u`.`CredentialDescription`, `u`.`Email`, `u`.`IsActive`, `u`.`IsApprovedExpert`, `u`.`IsDeactivated`, `u`.`JoinedAt`, `u`.`Name`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UnderReviewCount`, `u`.`WarningCount`
+      FROM `Users` AS `u`
+      WHERE `u`.`UserId` = @__userId_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT `n`.`NotificationId`, `n`.`CreatedAt`, `n`.`IsRead`, `n`.`Message`, `n`.`UserId`
+      FROM `Notifications` AS `n`
+      WHERE (`n`.`UserId` = @__userId_0) AND NOT (`n`.`IsRead`)
+      ORDER BY `n`.`CreatedAt` DESC
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT `u`.`UserId`, `u`.`CredentialDescription`, `u`.`Email`, `u`.`IsActive`, `u`.`IsApprovedExpert`, `u`.`IsDeactivated`, `u`.`JoinedAt`, `u`.`Name`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UnderReviewCount`, `u`.`WarningCount`
+      FROM `Users` AS `u`
+      WHERE `u`.`UserId` = @__userId_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__id_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT `r`.`ReportId`, `r`.`CreatedAt`, `r`.`IsExpertReport`, `r`.`IsResolved`, `r`.`Reason`, `r`.`ReportedByUserId`, `r`.`ResourceId`, `r`.`Status`, `r0`.`ResourceId`, `r0`.`ApprovedReportCount`, `r0`.`Description`, `r0`.`PendingExpertReview`, `r0`.`RejectionReason`, `r0`.`ReportWarningIssued`, `r0`.`Score`, `r0`.`Status`, `r0`.`Subject`, `r0`.`Title`, `r0`.`UnderReview`, `r0`.`UnderReviewCount`, `r0`.`UploadedAt`, `r0`.`UploadedBy`, `r0`.`Url`, `r0`.`Views`
+      FROM `ResourceReports` AS `r`
+      INNER JOIN `Resources` AS `r0` ON `r`.`ResourceId` = `r0`.`ResourceId`
+      WHERE `r`.`ReportId` = @__id_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (13ms) [Parameters=[@p0='?' (DbType = DateTime), @p1='?' (DbType = Boolean), @p2='?' (Size = 300), @p3='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      INSERT INTO `Notifications` (`CreatedAt`, `IsRead`, `Message`, `UserId`)
+      VALUES (@p0, @p1, @p2, @p3);
+      SELECT `NotificationId`
+      FROM `Notifications`
+      WHERE ROW_COUNT() = 1 AND `NotificationId` = LAST_INSERT_ID();
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__resourceId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT `b`.`BookmarkId`, `b`.`CreatedAt`, `b`.`ResourceId`, `b`.`UserId`
+      FROM `Bookmarks` AS `b`
+      WHERE `b`.`ResourceId` = @__resourceId_0
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__resourceId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT `c`.`CommentId`, `c`.`CommentText`, `c`.`CreatedAt`, `c`.`ResourceId`, `c`.`UserId`
+      FROM `Comments` AS `c`
+      WHERE `c`.`ResourceId` = @__resourceId_0
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__resourceId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT `r`.`RatingId`, `r`.`IsExpert`, `r`.`RatingValue`, `r`.`ResourceId`, `r`.`UserId`
+      FROM `Ratings` AS `r`
+      WHERE `r`.`ResourceId` = @__resourceId_0
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__resourceId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT `r`.`ReportId`, `r`.`CreatedAt`, `r`.`IsExpertReport`, `r`.`IsResolved`, `r`.`Reason`, `r`.`ReportedByUserId`, `r`.`ResourceId`, `r`.`Status`
+      FROM `ResourceReports` AS `r`
+      WHERE `r`.`ResourceId` = @__resourceId_0
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (6ms) [Parameters=[@p0='?' (DbType = Int32), @p1='?' (DbType = Int32), @p2='?' (DbType = Int32), @p3='?' (DbType = Int32), @p4='?' (DbType = Int32), @p5='?' (DbType = Int32), @p6='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      DELETE FROM `Bookmarks`
+      WHERE `BookmarkId` = @p0;
+      SELECT ROW_COUNT();
+      
+      DELETE FROM `Comments`
+      WHERE `CommentId` = @p1;
+      SELECT ROW_COUNT();
+      
+      DELETE FROM `Comments`
+      WHERE `CommentId` = @p2;
+      SELECT ROW_COUNT();
+      
+      DELETE FROM `Ratings`
+      WHERE `RatingId` = @p3;
+      SELECT ROW_COUNT();
+      
+      DELETE FROM `Ratings`
+      WHERE `RatingId` = @p4;
+      SELECT ROW_COUNT();
+      
+      DELETE FROM `ResourceReports`
+      WHERE `ReportId` = @p5;
+      SELECT ROW_COUNT();
+      
+      DELETE FROM `Resources`
+      WHERE `ResourceId` = @p6;
+      SELECT ROW_COUNT();
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (5ms) [Parameters=[@p0='?' (DbType = DateTime), @p1='?' (DbType = Boolean), @p2='?' (Size = 300), @p3='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      INSERT INTO `Notifications` (`CreatedAt`, `IsRead`, `Message`, `UserId`)
+      VALUES (@p0, @p1, @p2, @p3);
+      SELECT `NotificationId`
+      FROM `Notifications`
+      WHERE ROW_COUNT() = 1 AND `NotificationId` = LAST_INSERT_ID();
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (5ms) [Parameters=[@p0='?' (DbType = DateTime), @p1='?' (DbType = Boolean), @p2='?' (Size = 300), @p3='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      INSERT INTO `Notifications` (`CreatedAt`, `IsRead`, `Message`, `UserId`)
+      VALUES (@p0, @p1, @p2, @p3);
+      SELECT `NotificationId`
+      FROM `Notifications`
+      WHERE ROW_COUNT() = 1 AND `NotificationId` = LAST_INSERT_ID();
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT `u`.`UserId`, `u`.`CredentialDescription`, `u`.`Email`, `u`.`IsActive`, `u`.`IsApprovedExpert`, `u`.`IsDeactivated`, `u`.`JoinedAt`, `u`.`Name`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UnderReviewCount`, `u`.`WarningCount`
+      FROM `Users` AS `u`
+      WHERE `u`.`UserId` = @__userId_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='120']
+      SELECT `r`.`ReportId`, `r`.`ResourceId`, `r0`.`Title` AS `ResourceTitle`, `u`.`Name` AS `ReportedByName`, `r`.`Reason`, `r`.`CreatedAt`, `r`.`IsExpertReport`
+      FROM `ResourceReports` AS `r`
+      INNER JOIN `Resources` AS `r0` ON `r`.`ResourceId` = `r0`.`ResourceId`
+      INNER JOIN `Users` AS `u` ON `r`.`ReportedByUserId` = `u`.`UserId`
+      WHERE NOT (`r`.`IsResolved`)
+      ORDER BY `r`.`CreatedAt` DESC
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__currentUserId_Value_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT COUNT(*)
+      FROM `Notifications` AS `n`
+      WHERE (`n`.`UserId` = @__currentUserId_Value_0) AND NOT (`n`.`IsRead`)
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='120']
+      SELECT COUNT(*)
+      FROM `ResourceReports` AS `r`
+      WHERE NOT (`r`.`IsResolved`)
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__currentUserId_Value_0='?' (DbType = Int32), @__p_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT `n`.`NotificationId`, `n`.`CreatedAt`, `n`.`IsRead`, `n`.`Message`, `n`.`UserId`
+      FROM `Notifications` AS `n`
+      WHERE (`n`.`UserId` = @__currentUserId_Value_0) AND NOT (`n`.`IsRead`)
+      ORDER BY `n`.`CreatedAt` DESC
+      LIMIT @__p_1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT `u`.`UserId`, `u`.`CredentialDescription`, `u`.`Email`, `u`.`IsActive`, `u`.`IsApprovedExpert`, `u`.`IsDeactivated`, `u`.`JoinedAt`, `u`.`Name`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UnderReviewCount`, `u`.`WarningCount`
+      FROM `Users` AS `u`
+      WHERE `u`.`UserId` = @__userId_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT `u`.`UserId`, `u`.`CredentialDescription`, `u`.`Email`, `u`.`IsActive`, `u`.`IsApprovedExpert`, `u`.`IsDeactivated`, `u`.`JoinedAt`, `u`.`Name`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UnderReviewCount`, `u`.`WarningCount`
+      FROM `Users` AS `u`
+      WHERE `u`.`UserId` = @__userId_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT `u`.`UserId`, `u`.`CredentialDescription`, `u`.`Email`, `u`.`IsActive`, `u`.`IsApprovedExpert`, `u`.`IsDeactivated`, `u`.`JoinedAt`, `u`.`Name`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UnderReviewCount`, `u`.`WarningCount`
+      FROM `Users` AS `u`
+      WHERE `u`.`UserId` = @__userId_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT `u`.`UserId`, `u`.`CredentialDescription`, `u`.`Email`, `u`.`IsActive`, `u`.`IsApprovedExpert`, `u`.`IsDeactivated`, `u`.`JoinedAt`, `u`.`Name`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UnderReviewCount`, `u`.`WarningCount`
+      FROM `Users` AS `u`
+      WHERE `u`.`UserId` = @__userId_0
+      LIMIT 1
+warn: Microsoft.EntityFrameworkCore.Query[20504]
+      Compiling a query which loads related collections for more than one collection navigation, either via 'Include' or through projection, but no 'QuerySplittingBehavior' has been configured. By default, Entity Framework will use 'QuerySplittingBehavior.SingleQuery', which can potentially result in slow query performance. See https://go.microsoft.com/fwlink/?linkid=2134277 for more information. To identify the query that's triggering this warning call 'ConfigureWarnings(w => w.Throw(RelationalEventId.MultipleCollectionIncludeWarning))'.
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (33ms) [Parameters=[@__id_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT `t`.`ResourceId`, `t`.`ApprovedReportCount`, `t`.`Description`, `t`.`PendingExpertReview`, `t`.`RejectionReason`, `t`.`ReportWarningIssued`, `t`.`Score`, `t`.`Status`, `t`.`Subject`, `t`.`Title`, `t`.`UnderReview`, `t`.`UnderReviewCount`, `t`.`UploadedAt`, `t`.`UploadedBy`, `t`.`Url`, `t`.`Views`, `t`.`UserId`, `t`.`CredentialDescription`, `t`.`Email`, `t`.`IsActive`, `t`.`IsApprovedExpert`, `t`.`IsDeactivated`, `t`.`JoinedAt`, `t`.`Name`, `t`.`PasswordHash`, `t`.`Role`, `t`.`UnderReviewCount0`, `t`.`WarningCount`, `t0`.`RatingId`, `t0`.`IsExpert`, `t0`.`RatingValue`, `t0`.`ResourceId`, `t0`.`UserId`, `t0`.`UserId0`, `t0`.`CredentialDescription`, `t0`.`Email`, `t0`.`IsActive`, `t0`.`IsApprovedExpert`, `t0`.`IsDeactivated`, `t0`.`JoinedAt`, `t0`.`Name`, `t0`.`PasswordHash`, `t0`.`Role`, `t0`.`UnderReviewCount`, `t0`.`WarningCount`, `b`.`BookmarkId`, `b`.`CreatedAt`, `b`.`ResourceId`, `b`.`UserId`, `t1`.`CommentId`, `t1`.`CommentText`, `t1`.`CreatedAt`, `t1`.`ResourceId`, `t1`.`UserId`, `t1`.`UserId0`, `t1`.`CredentialDescription`, `t1`.`Email`, `t1`.`IsActive`, `t1`.`IsApprovedExpert`, `t1`.`IsDeactivated`, `t1`.`JoinedAt`, `t1`.`Name`, `t1`.`PasswordHash`, `t1`.`Role`, `t1`.`UnderReviewCount`, `t1`.`WarningCount`
+      FROM (
+          SELECT `r`.`ResourceId`, `r`.`ApprovedReportCount`, `r`.`Description`, `r`.`PendingExpertReview`, `r`.`RejectionReason`, `r`.`ReportWarningIssued`, `r`.`Score`, `r`.`Status`, `r`.`Subject`, `r`.`Title`, `r`.`UnderReview`, `r`.`UnderReviewCount`, `r`.`UploadedAt`, `r`.`UploadedBy`, `r`.`Url`, `r`.`Views`, `u`.`UserId`, `u`.`CredentialDescription`, `u`.`Email`, `u`.`IsActive`, `u`.`IsApprovedExpert`, `u`.`IsDeactivated`, `u`.`JoinedAt`, `u`.`Name`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UnderReviewCount` AS `UnderReviewCount0`, `u`.`WarningCount`
+          FROM `Resources` AS `r`
+          INNER JOIN `Users` AS `u` ON `r`.`UploadedBy` = `u`.`UserId`
+          WHERE `r`.`ResourceId` = @__id_0
+          LIMIT 1
+      ) AS `t`
+      LEFT JOIN (
+          SELECT `r0`.`RatingId`, `r0`.`IsExpert`, `r0`.`RatingValue`, `r0`.`ResourceId`, `r0`.`UserId`, `u0`.`UserId` AS `UserId0`, `u0`.`CredentialDescription`, `u0`.`Email`, `u0`.`IsActive`, `u0`.`IsApprovedExpert`, `u0`.`IsDeactivated`, `u0`.`JoinedAt`, `u0`.`Name`, `u0`.`PasswordHash`, `u0`.`Role`, `u0`.`UnderReviewCount`, `u0`.`WarningCount`
+          FROM `Ratings` AS `r0`
+          INNER JOIN `Users` AS `u0` ON `r0`.`UserId` = `u0`.`UserId`
+      ) AS `t0` ON `t`.`ResourceId` = `t0`.`ResourceId`
+      LEFT JOIN `Bookmarks` AS `b` ON `t`.`ResourceId` = `b`.`ResourceId`
+      LEFT JOIN (
+          SELECT `c`.`CommentId`, `c`.`CommentText`, `c`.`CreatedAt`, `c`.`ResourceId`, `c`.`UserId`, `u1`.`UserId` AS `UserId0`, `u1`.`CredentialDescription`, `u1`.`Email`, `u1`.`IsActive`, `u1`.`IsApprovedExpert`, `u1`.`IsDeactivated`, `u1`.`JoinedAt`, `u1`.`Name`, `u1`.`PasswordHash`, `u1`.`Role`, `u1`.`UnderReviewCount`, `u1`.`WarningCount`
+          FROM `Comments` AS `c`
+          INNER JOIN `Users` AS `u1` ON `c`.`UserId` = `u1`.`UserId`
+      ) AS `t1` ON `t`.`ResourceId` = `t1`.`ResourceId`
+      ORDER BY `t`.`ResourceId`, `t`.`UserId`, `t0`.`RatingId`, `t0`.`UserId0`, `b`.`BookmarkId`, `t1`.`CommentId`
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT `u`.`UserId`, `u`.`CredentialDescription`, `u`.`Email`, `u`.`IsActive`, `u`.`IsApprovedExpert`, `u`.`IsDeactivated`, `u`.`JoinedAt`, `u`.`Name`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UnderReviewCount`, `u`.`WarningCount`
+      FROM `Users` AS `u`
+      WHERE `u`.`UserId` = @__userId_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (23ms) [Parameters=[@__id_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT `t`.`ResourceId`, `t`.`ApprovedReportCount`, `t`.`Description`, `t`.`PendingExpertReview`, `t`.`RejectionReason`, `t`.`ReportWarningIssued`, `t`.`Score`, `t`.`Status`, `t`.`Subject`, `t`.`Title`, `t`.`UnderReview`, `t`.`UnderReviewCount`, `t`.`UploadedAt`, `t`.`UploadedBy`, `t`.`Url`, `t`.`Views`, `t`.`UserId`, `t`.`CredentialDescription`, `t`.`Email`, `t`.`IsActive`, `t`.`IsApprovedExpert`, `t`.`IsDeactivated`, `t`.`JoinedAt`, `t`.`Name`, `t`.`PasswordHash`, `t`.`Role`, `t`.`UnderReviewCount0`, `t`.`WarningCount`, `t0`.`RatingId`, `t0`.`IsExpert`, `t0`.`RatingValue`, `t0`.`ResourceId`, `t0`.`UserId`, `t0`.`UserId0`, `t0`.`CredentialDescription`, `t0`.`Email`, `t0`.`IsActive`, `t0`.`IsApprovedExpert`, `t0`.`IsDeactivated`, `t0`.`JoinedAt`, `t0`.`Name`, `t0`.`PasswordHash`, `t0`.`Role`, `t0`.`UnderReviewCount`, `t0`.`WarningCount`, `b`.`BookmarkId`, `b`.`CreatedAt`, `b`.`ResourceId`, `b`.`UserId`, `t1`.`CommentId`, `t1`.`CommentText`, `t1`.`CreatedAt`, `t1`.`ResourceId`, `t1`.`UserId`, `t1`.`UserId0`, `t1`.`CredentialDescription`, `t1`.`Email`, `t1`.`IsActive`, `t1`.`IsApprovedExpert`, `t1`.`IsDeactivated`, `t1`.`JoinedAt`, `t1`.`Name`, `t1`.`PasswordHash`, `t1`.`Role`, `t1`.`UnderReviewCount`, `t1`.`WarningCount`
+      FROM (
+          SELECT `r`.`ResourceId`, `r`.`ApprovedReportCount`, `r`.`Description`, `r`.`PendingExpertReview`, `r`.`RejectionReason`, `r`.`ReportWarningIssued`, `r`.`Score`, `r`.`Status`, `r`.`Subject`, `r`.`Title`, `r`.`UnderReview`, `r`.`UnderReviewCount`, `r`.`UploadedAt`, `r`.`UploadedBy`, `r`.`Url`, `r`.`Views`, `u`.`UserId`, `u`.`CredentialDescription`, `u`.`Email`, `u`.`IsActive`, `u`.`IsApprovedExpert`, `u`.`IsDeactivated`, `u`.`JoinedAt`, `u`.`Name`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UnderReviewCount` AS `UnderReviewCount0`, `u`.`WarningCount`
+          FROM `Resources` AS `r`
+          INNER JOIN `Users` AS `u` ON `r`.`UploadedBy` = `u`.`UserId`
+          WHERE `r`.`ResourceId` = @__id_0
+          LIMIT 1
+      ) AS `t`
+      LEFT JOIN (
+          SELECT `r0`.`RatingId`, `r0`.`IsExpert`, `r0`.`RatingValue`, `r0`.`ResourceId`, `r0`.`UserId`, `u0`.`UserId` AS `UserId0`, `u0`.`CredentialDescription`, `u0`.`Email`, `u0`.`IsActive`, `u0`.`IsApprovedExpert`, `u0`.`IsDeactivated`, `u0`.`JoinedAt`, `u0`.`Name`, `u0`.`PasswordHash`, `u0`.`Role`, `u0`.`UnderReviewCount`, `u0`.`WarningCount`
+          FROM `Ratings` AS `r0`
+          INNER JOIN `Users` AS `u0` ON `r0`.`UserId` = `u0`.`UserId`
+      ) AS `t0` ON `t`.`ResourceId` = `t0`.`ResourceId`
+      LEFT JOIN `Bookmarks` AS `b` ON `t`.`ResourceId` = `b`.`ResourceId`
+      LEFT JOIN (
+          SELECT `c`.`CommentId`, `c`.`CommentText`, `c`.`CreatedAt`, `c`.`ResourceId`, `c`.`UserId`, `u1`.`UserId` AS `UserId0`, `u1`.`CredentialDescription`, `u1`.`Email`, `u1`.`IsActive`, `u1`.`IsApprovedExpert`, `u1`.`IsDeactivated`, `u1`.`JoinedAt`, `u1`.`Name`, `u1`.`PasswordHash`, `u1`.`Role`, `u1`.`UnderReviewCount`, `u1`.`WarningCount`
+          FROM `Comments` AS `c`
+          INNER JOIN `Users` AS `u1` ON `c`.`UserId` = `u1`.`UserId`
+      ) AS `t1` ON `t`.`ResourceId` = `t1`.`ResourceId`
+      ORDER BY `t`.`ResourceId`, `t`.`UserId`, `t0`.`RatingId`, `t0`.`UserId0`, `b`.`BookmarkId`, `t1`.`CommentId`
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT `u`.`UserId`, `u`.`CredentialDescription`, `u`.`Email`, `u`.`IsActive`, `u`.`IsApprovedExpert`, `u`.`IsDeactivated`, `u`.`JoinedAt`, `u`.`Name`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UnderReviewCount`, `u`.`WarningCount`
+      FROM `Users` AS `u`
+      WHERE `u`.`UserId` = @__userId_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (27ms) [Parameters=[], CommandType='Text', CommandTimeout='120']
+      SELECT `r`.`ResourceId`, `r`.`ApprovedReportCount`, `r`.`Description`, `r`.`PendingExpertReview`, `r`.`RejectionReason`, `r`.`ReportWarningIssued`, `r`.`Score`, `r`.`Status`, `r`.`Subject`, `r`.`Title`, `r`.`UnderReview`, `r`.`UnderReviewCount`, `r`.`UploadedAt`, `r`.`UploadedBy`, `r`.`Url`, `r`.`Views`, `u`.`UserId`, `u`.`CredentialDescription`, `u`.`Email`, `u`.`IsActive`, `u`.`IsApprovedExpert`, `u`.`IsDeactivated`, `u`.`JoinedAt`, `u`.`Name`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UnderReviewCount`, `u`.`WarningCount`, `r0`.`RatingId`, `r0`.`IsExpert`, `r0`.`RatingValue`, `r0`.`ResourceId`, `r0`.`UserId`, `b`.`BookmarkId`, `b`.`CreatedAt`, `b`.`ResourceId`, `b`.`UserId`
+      FROM `Resources` AS `r`
+      INNER JOIN `Users` AS `u` ON `r`.`UploadedBy` = `u`.`UserId`
+      LEFT JOIN `Ratings` AS `r0` ON `r`.`ResourceId` = `r0`.`ResourceId`
+      LEFT JOIN `Bookmarks` AS `b` ON `r`.`ResourceId` = `b`.`ResourceId`
+      WHERE `r`.`Status` = 'Approved'
+      ORDER BY `r`.`ResourceId`, `u`.`UserId`, `r0`.`RatingId`
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__currentUserId_Value_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT COUNT(*)
+      FROM `Notifications` AS `n`
+      WHERE (`n`.`UserId` = @__currentUserId_Value_0) AND NOT (`n`.`IsRead`)
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__currentUserId_Value_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT COUNT(*)
+      FROM `Bookmarks` AS `b`
+      INNER JOIN `Resources` AS `r` ON `b`.`ResourceId` = `r`.`ResourceId`
+      WHERE (`b`.`UserId` = @__currentUserId_Value_0) AND (`r`.`Status` = 'Approved')
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT `u`.`UserId`, `u`.`CredentialDescription`, `u`.`Email`, `u`.`IsActive`, `u`.`IsApprovedExpert`, `u`.`IsDeactivated`, `u`.`JoinedAt`, `u`.`Name`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UnderReviewCount`, `u`.`WarningCount`
+      FROM `Users` AS `u`
+      WHERE `u`.`UserId` = @__userId_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT `u`.`UserId`, `u`.`CredentialDescription`, `u`.`Email`, `u`.`IsActive`, `u`.`IsApprovedExpert`, `u`.`IsDeactivated`, `u`.`JoinedAt`, `u`.`Name`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UnderReviewCount`, `u`.`WarningCount`
+      FROM `Users` AS `u`
+      WHERE `u`.`UserId` = @__userId_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT `u`.`UserId`, `u`.`CredentialDescription`, `u`.`Email`, `u`.`IsActive`, `u`.`IsApprovedExpert`, `u`.`IsDeactivated`, `u`.`JoinedAt`, `u`.`Name`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UnderReviewCount`, `u`.`WarningCount`
+      FROM `Users` AS `u`
+      WHERE `u`.`UserId` = @__userId_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (38ms) [Parameters=[@__id_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT `t`.`ResourceId`, `t`.`ApprovedReportCount`, `t`.`Description`, `t`.`PendingExpertReview`, `t`.`RejectionReason`, `t`.`ReportWarningIssued`, `t`.`Score`, `t`.`Status`, `t`.`Subject`, `t`.`Title`, `t`.`UnderReview`, `t`.`UnderReviewCount`, `t`.`UploadedAt`, `t`.`UploadedBy`, `t`.`Url`, `t`.`Views`, `t`.`UserId`, `t`.`CredentialDescription`, `t`.`Email`, `t`.`IsActive`, `t`.`IsApprovedExpert`, `t`.`IsDeactivated`, `t`.`JoinedAt`, `t`.`Name`, `t`.`PasswordHash`, `t`.`Role`, `t`.`UnderReviewCount0`, `t`.`WarningCount`, `t0`.`RatingId`, `t0`.`IsExpert`, `t0`.`RatingValue`, `t0`.`ResourceId`, `t0`.`UserId`, `t0`.`UserId0`, `t0`.`CredentialDescription`, `t0`.`Email`, `t0`.`IsActive`, `t0`.`IsApprovedExpert`, `t0`.`IsDeactivated`, `t0`.`JoinedAt`, `t0`.`Name`, `t0`.`PasswordHash`, `t0`.`Role`, `t0`.`UnderReviewCount`, `t0`.`WarningCount`, `b`.`BookmarkId`, `b`.`CreatedAt`, `b`.`ResourceId`, `b`.`UserId`, `t1`.`CommentId`, `t1`.`CommentText`, `t1`.`CreatedAt`, `t1`.`ResourceId`, `t1`.`UserId`, `t1`.`UserId0`, `t1`.`CredentialDescription`, `t1`.`Email`, `t1`.`IsActive`, `t1`.`IsApprovedExpert`, `t1`.`IsDeactivated`, `t1`.`JoinedAt`, `t1`.`Name`, `t1`.`PasswordHash`, `t1`.`Role`, `t1`.`UnderReviewCount`, `t1`.`WarningCount`
+      FROM (
+          SELECT `r`.`ResourceId`, `r`.`ApprovedReportCount`, `r`.`Description`, `r`.`PendingExpertReview`, `r`.`RejectionReason`, `r`.`ReportWarningIssued`, `r`.`Score`, `r`.`Status`, `r`.`Subject`, `r`.`Title`, `r`.`UnderReview`, `r`.`UnderReviewCount`, `r`.`UploadedAt`, `r`.`UploadedBy`, `r`.`Url`, `r`.`Views`, `u`.`UserId`, `u`.`CredentialDescription`, `u`.`Email`, `u`.`IsActive`, `u`.`IsApprovedExpert`, `u`.`IsDeactivated`, `u`.`JoinedAt`, `u`.`Name`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UnderReviewCount` AS `UnderReviewCount0`, `u`.`WarningCount`
+          FROM `Resources` AS `r`
+          INNER JOIN `Users` AS `u` ON `r`.`UploadedBy` = `u`.`UserId`
+          WHERE `r`.`ResourceId` = @__id_0
+          LIMIT 1
+      ) AS `t`
+      LEFT JOIN (
+          SELECT `r0`.`RatingId`, `r0`.`IsExpert`, `r0`.`RatingValue`, `r0`.`ResourceId`, `r0`.`UserId`, `u0`.`UserId` AS `UserId0`, `u0`.`CredentialDescription`, `u0`.`Email`, `u0`.`IsActive`, `u0`.`IsApprovedExpert`, `u0`.`IsDeactivated`, `u0`.`JoinedAt`, `u0`.`Name`, `u0`.`PasswordHash`, `u0`.`Role`, `u0`.`UnderReviewCount`, `u0`.`WarningCount`
+          FROM `Ratings` AS `r0`
+          INNER JOIN `Users` AS `u0` ON `r0`.`UserId` = `u0`.`UserId`
+      ) AS `t0` ON `t`.`ResourceId` = `t0`.`ResourceId`
+      LEFT JOIN `Bookmarks` AS `b` ON `t`.`ResourceId` = `b`.`ResourceId`
+      LEFT JOIN (
+          SELECT `c`.`CommentId`, `c`.`CommentText`, `c`.`CreatedAt`, `c`.`ResourceId`, `c`.`UserId`, `u1`.`UserId` AS `UserId0`, `u1`.`CredentialDescription`, `u1`.`Email`, `u1`.`IsActive`, `u1`.`IsApprovedExpert`, `u1`.`IsDeactivated`, `u1`.`JoinedAt`, `u1`.`Name`, `u1`.`PasswordHash`, `u1`.`Role`, `u1`.`UnderReviewCount`, `u1`.`WarningCount`
+          FROM `Comments` AS `c`
+          INNER JOIN `Users` AS `u1` ON `c`.`UserId` = `u1`.`UserId`
+      ) AS `t1` ON `t`.`ResourceId` = `t1`.`ResourceId`
+      ORDER BY `t`.`ResourceId`, `t`.`UserId`, `t0`.`RatingId`, `t0`.`UserId0`, `b`.`BookmarkId`, `t1`.`CommentId`
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (9ms) [Parameters=[@p1='?' (DbType = Int32), @p0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SET AUTOCOMMIT = 1;
+      UPDATE `Resources` SET `Views` = @p0
+      WHERE `ResourceId` = @p1;
+      SELECT ROW_COUNT();
+warn: Microsoft.EntityFrameworkCore.Query[20504]
+      Compiling a query which loads related collections for more than one collection navigation, either via 'Include' or through projection, but no 'QuerySplittingBehavior' has been configured. By default, Entity Framework will use 'QuerySplittingBehavior.SingleQuery', which can potentially result in slow query performance. See https://go.microsoft.com/fwlink/?linkid=2134277 for more information. To identify the query that's triggering this warning call 'ConfigureWarnings(w => w.Throw(RelationalEventId.MultipleCollectionIncludeWarning))'.
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (9ms) [Parameters=[@__resourceId_0='?' (DbType = Int32), @__subject_1='?' (Size = 100)], CommandType='Text', CommandTimeout='120']
+      SELECT `r`.`ResourceId`, `r`.`ApprovedReportCount`, `r`.`Description`, `r`.`PendingExpertReview`, `r`.`RejectionReason`, `r`.`ReportWarningIssued`, `r`.`Score`, `r`.`Status`, `r`.`Subject`, `r`.`Title`, `r`.`UnderReview`, `r`.`UnderReviewCount`, `r`.`UploadedAt`, `r`.`UploadedBy`, `r`.`Url`, `r`.`Views`, `u`.`UserId`, `u`.`CredentialDescription`, `u`.`Email`, `u`.`IsActive`, `u`.`IsApprovedExpert`, `u`.`IsDeactivated`, `u`.`JoinedAt`, `u`.`Name`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UnderReviewCount`, `u`.`WarningCount`, `r0`.`RatingId`, `r0`.`IsExpert`, `r0`.`RatingValue`, `r0`.`ResourceId`, `r0`.`UserId`, `b`.`BookmarkId`, `b`.`CreatedAt`, `b`.`ResourceId`, `b`.`UserId`
+      FROM `Resources` AS `r`
+      INNER JOIN `Users` AS `u` ON `r`.`UploadedBy` = `u`.`UserId`
+      LEFT JOIN `Ratings` AS `r0` ON `r`.`ResourceId` = `r0`.`ResourceId`
+      LEFT JOIN `Bookmarks` AS `b` ON `r`.`ResourceId` = `b`.`ResourceId`
+      WHERE ((`r`.`Status` = 'Approved') AND (`r`.`ResourceId` <> @__resourceId_0)) AND (`r`.`Subject` = @__subject_1)
+      ORDER BY `r`.`ResourceId`, `u`.`UserId`, `r0`.`RatingId`
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__currentUserId_Value_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT COUNT(*)
+      FROM `Notifications` AS `n`
+      WHERE (`n`.`UserId` = @__currentUserId_Value_0) AND NOT (`n`.`IsRead`)
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__currentUserId_Value_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT COUNT(*)
+      FROM `Bookmarks` AS `b`
+      INNER JOIN `Resources` AS `r` ON `b`.`ResourceId` = `r`.`ResourceId`
+      WHERE (`b`.`UserId` = @__currentUserId_Value_0) AND (`r`.`Status` = 'Approved')
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT `u`.`UserId`, `u`.`CredentialDescription`, `u`.`Email`, `u`.`IsActive`, `u`.`IsApprovedExpert`, `u`.`IsDeactivated`, `u`.`JoinedAt`, `u`.`Name`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UnderReviewCount`, `u`.`WarningCount`
+      FROM `Users` AS `u`
+      WHERE `u`.`UserId` = @__userId_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT `u`.`UserId`, `u`.`CredentialDescription`, `u`.`Email`, `u`.`IsActive`, `u`.`IsApprovedExpert`, `u`.`IsDeactivated`, `u`.`JoinedAt`, `u`.`Name`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UnderReviewCount`, `u`.`WarningCount`
+      FROM `Users` AS `u`
+      WHERE `u`.`UserId` = @__userId_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT `u`.`UserId`, `u`.`CredentialDescription`, `u`.`Email`, `u`.`IsActive`, `u`.`IsApprovedExpert`, `u`.`IsDeactivated`, `u`.`JoinedAt`, `u`.`Name`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UnderReviewCount`, `u`.`WarningCount`
+      FROM `Users` AS `u`
+      WHERE `u`.`UserId` = @__userId_0
+      LIMIT 1
+warn: Microsoft.EntityFrameworkCore.Query[20504]
+      Compiling a query which loads related collections for more than one collection navigation, either via 'Include' or through projection, but no 'QuerySplittingBehavior' has been configured. By default, Entity Framework will use 'QuerySplittingBehavior.SingleQuery', which can potentially result in slow query performance. See https://go.microsoft.com/fwlink/?linkid=2134277 for more information. To identify the query that's triggering this warning call 'ConfigureWarnings(w => w.Throw(RelationalEventId.MultipleCollectionIncludeWarning))'.
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (22ms) [Parameters=[], CommandType='Text', CommandTimeout='120']
+      SELECT `r`.`ResourceId`, `r`.`ApprovedReportCount`, `r`.`Description`, `r`.`PendingExpertReview`, `r`.`RejectionReason`, `r`.`ReportWarningIssued`, `r`.`Score`, `r`.`Status`, `r`.`Subject`, `r`.`Title`, `r`.`UnderReview`, `r`.`UnderReviewCount`, `r`.`UploadedAt`, `r`.`UploadedBy`, `r`.`Url`, `r`.`Views`, `u`.`UserId`, `u`.`CredentialDescription`, `u`.`Email`, `u`.`IsActive`, `u`.`IsApprovedExpert`, `u`.`IsDeactivated`, `u`.`JoinedAt`, `u`.`Name`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UnderReviewCount`, `u`.`WarningCount`, `r0`.`RatingId`, `r0`.`IsExpert`, `r0`.`RatingValue`, `r0`.`ResourceId`, `r0`.`UserId`, `b`.`BookmarkId`, `b`.`CreatedAt`, `b`.`ResourceId`, `b`.`UserId`
+      FROM `Resources` AS `r`
+      INNER JOIN `Users` AS `u` ON `r`.`UploadedBy` = `u`.`UserId`
+      LEFT JOIN `Ratings` AS `r0` ON `r`.`ResourceId` = `r0`.`ResourceId`
+      LEFT JOIN `Bookmarks` AS `b` ON `r`.`ResourceId` = `b`.`ResourceId`
+      WHERE `r`.`Status` = 'Approved'
+      ORDER BY `r`.`ResourceId`, `u`.`UserId`, `r0`.`RatingId`
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (34ms) [Parameters=[], CommandType='Text', CommandTimeout='120']
+      SELECT `t`.`Subject`
+      FROM (
+          SELECT DISTINCT `r`.`Subject`
+          FROM `Resources` AS `r`
+          WHERE `r`.`Status` = 'Approved'
+      ) AS `t`
+      ORDER BY `t`.`Subject`
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__currentUserId_Value_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT COUNT(*)
+      FROM `Notifications` AS `n`
+      WHERE (`n`.`UserId` = @__currentUserId_Value_0) AND NOT (`n`.`IsRead`)
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__currentUserId_Value_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT COUNT(*)
+      FROM `Bookmarks` AS `b`
+      INNER JOIN `Resources` AS `r` ON `b`.`ResourceId` = `r`.`ResourceId`
+      WHERE (`b`.`UserId` = @__currentUserId_Value_0) AND (`r`.`Status` = 'Approved')
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT `u`.`UserId`, `u`.`CredentialDescription`, `u`.`Email`, `u`.`IsActive`, `u`.`IsApprovedExpert`, `u`.`IsDeactivated`, `u`.`JoinedAt`, `u`.`Name`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UnderReviewCount`, `u`.`WarningCount`
+      FROM `Users` AS `u`
+      WHERE `u`.`UserId` = @__userId_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT `u`.`UserId`, `u`.`CredentialDescription`, `u`.`Email`, `u`.`IsActive`, `u`.`IsApprovedExpert`, `u`.`IsDeactivated`, `u`.`JoinedAt`, `u`.`Name`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UnderReviewCount`, `u`.`WarningCount`
+      FROM `Users` AS `u`
+      WHERE `u`.`UserId` = @__userId_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT `n`.`NotificationId`, `n`.`CreatedAt`, `n`.`IsRead`, `n`.`Message`, `n`.`UserId`
+      FROM `Notifications` AS `n`
+      WHERE (`n`.`UserId` = @__userId_0) AND NOT (`n`.`IsRead`)
+      ORDER BY `n`.`CreatedAt` DESC
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT `u`.`UserId`, `u`.`CredentialDescription`, `u`.`Email`, `u`.`IsActive`, `u`.`IsApprovedExpert`, `u`.`IsDeactivated`, `u`.`JoinedAt`, `u`.`Name`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UnderReviewCount`, `u`.`WarningCount`
+      FROM `Users` AS `u`
+      WHERE `u`.`UserId` = @__userId_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT `u`.`UserId`, `u`.`CredentialDescription`, `u`.`Email`, `u`.`IsActive`, `u`.`IsApprovedExpert`, `u`.`IsDeactivated`, `u`.`JoinedAt`, `u`.`Name`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UnderReviewCount`, `u`.`WarningCount`
+      FROM `Users` AS `u`
+      WHERE `u`.`UserId` = @__userId_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT `n`.`NotificationId`, `n`.`CreatedAt`, `n`.`IsRead`, `n`.`Message`, `n`.`UserId`
+      FROM `Notifications` AS `n`
+      WHERE (`n`.`UserId` = @__userId_0) AND NOT (`n`.`IsRead`)
+      ORDER BY `n`.`CreatedAt` DESC
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT `u`.`UserId`, `u`.`CredentialDescription`, `u`.`Email`, `u`.`IsActive`, `u`.`IsApprovedExpert`, `u`.`IsDeactivated`, `u`.`JoinedAt`, `u`.`Name`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UnderReviewCount`, `u`.`WarningCount`
+      FROM `Users` AS `u`
+      WHERE `u`.`UserId` = @__userId_0
+      LIMIT 1
+warn: Microsoft.EntityFrameworkCore.Query[20504]
+      Compiling a query which loads related collections for more than one collection navigation, either via 'Include' or through projection, but no 'QuerySplittingBehavior' has been configured. By default, Entity Framework will use 'QuerySplittingBehavior.SingleQuery', which can potentially result in slow query performance. See https://go.microsoft.com/fwlink/?linkid=2134277 for more information. To identify the query that's triggering this warning call 'ConfigureWarnings(w => w.Throw(RelationalEventId.MultipleCollectionIncludeWarning))'.
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (53ms) [Parameters=[@__normalizedSubject_0='?' (Size = 100)], CommandType='Text', CommandTimeout='120']
+      SELECT `r`.`ResourceId`, `r`.`ApprovedReportCount`, `r`.`Description`, `r`.`PendingExpertReview`, `r`.`RejectionReason`, `r`.`ReportWarningIssued`, `r`.`Score`, `r`.`Status`, `r`.`Subject`, `r`.`Title`, `r`.`UnderReview`, `r`.`UnderReviewCount`, `r`.`UploadedAt`, `r`.`UploadedBy`, `r`.`Url`, `r`.`Views`, `u`.`UserId`, `u`.`CredentialDescription`, `u`.`Email`, `u`.`IsActive`, `u`.`IsApprovedExpert`, `u`.`IsDeactivated`, `u`.`JoinedAt`, `u`.`Name`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UnderReviewCount`, `u`.`WarningCount`, `r0`.`RatingId`, `r0`.`IsExpert`, `r0`.`RatingValue`, `r0`.`ResourceId`, `r0`.`UserId`, `b`.`BookmarkId`, `b`.`CreatedAt`, `b`.`ResourceId`, `b`.`UserId`
+      FROM `Resources` AS `r`
+      INNER JOIN `Users` AS `u` ON `r`.`UploadedBy` = `u`.`UserId`
+      LEFT JOIN `Ratings` AS `r0` ON `r`.`ResourceId` = `r0`.`ResourceId`
+      LEFT JOIN `Bookmarks` AS `b` ON `r`.`ResourceId` = `b`.`ResourceId`
+      WHERE (`r`.`Status` = 'Approved') AND (`r`.`Subject` = @__normalizedSubject_0)
+      ORDER BY `r`.`ResourceId`, `u`.`UserId`, `r0`.`RatingId`
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (40ms) [Parameters=[], CommandType='Text', CommandTimeout='120']
+      SELECT `t`.`Subject`
+      FROM (
+          SELECT DISTINCT `r`.`Subject`
+          FROM `Resources` AS `r`
+          WHERE `r`.`Status` = 'Approved'
+      ) AS `t`
+      ORDER BY `t`.`Subject`
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__currentUserId_Value_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT COUNT(*)
+      FROM `Notifications` AS `n`
+      WHERE (`n`.`UserId` = @__currentUserId_Value_0) AND NOT (`n`.`IsRead`)
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__currentUserId_Value_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT COUNT(*)
+      FROM `Bookmarks` AS `b`
+      INNER JOIN `Resources` AS `r` ON `b`.`ResourceId` = `r`.`ResourceId`
+      WHERE (`b`.`UserId` = @__currentUserId_Value_0) AND (`r`.`Status` = 'Approved')
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT `u`.`UserId`, `u`.`CredentialDescription`, `u`.`Email`, `u`.`IsActive`, `u`.`IsApprovedExpert`, `u`.`IsDeactivated`, `u`.`JoinedAt`, `u`.`Name`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UnderReviewCount`, `u`.`WarningCount`
+      FROM `Users` AS `u`
+      WHERE `u`.`UserId` = @__userId_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT `u`.`UserId`, `u`.`CredentialDescription`, `u`.`Email`, `u`.`IsActive`, `u`.`IsApprovedExpert`, `u`.`IsDeactivated`, `u`.`JoinedAt`, `u`.`Name`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UnderReviewCount`, `u`.`WarningCount`
+      FROM `Users` AS `u`
+      WHERE `u`.`UserId` = @__userId_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT `n`.`NotificationId`, `n`.`CreatedAt`, `n`.`IsRead`, `n`.`Message`, `n`.`UserId`
+      FROM `Notifications` AS `n`
+      WHERE (`n`.`UserId` = @__userId_0) AND NOT (`n`.`IsRead`)
+      ORDER BY `n`.`CreatedAt` DESC
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT `u`.`UserId`, `u`.`CredentialDescription`, `u`.`Email`, `u`.`IsActive`, `u`.`IsApprovedExpert`, `u`.`IsDeactivated`, `u`.`JoinedAt`, `u`.`Name`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UnderReviewCount`, `u`.`WarningCount`
+      FROM `Users` AS `u`
+      WHERE `u`.`UserId` = @__userId_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT `u`.`UserId`, `u`.`CredentialDescription`, `u`.`Email`, `u`.`IsActive`, `u`.`IsApprovedExpert`, `u`.`IsDeactivated`, `u`.`JoinedAt`, `u`.`Name`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UnderReviewCount`, `u`.`WarningCount`
+      FROM `Users` AS `u`
+      WHERE `u`.`UserId` = @__userId_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__id_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT `r`.`ReportId`, `r`.`CreatedAt`, `r`.`IsExpertReport`, `r`.`IsResolved`, `r`.`Reason`, `r`.`ReportedByUserId`, `r`.`ResourceId`, `r`.`Status`, `r0`.`ResourceId`, `r0`.`ApprovedReportCount`, `r0`.`Description`, `r0`.`PendingExpertReview`, `r0`.`RejectionReason`, `r0`.`ReportWarningIssued`, `r0`.`Score`, `r0`.`Status`, `r0`.`Subject`, `r0`.`Title`, `r0`.`UnderReview`, `r0`.`UnderReviewCount`, `r0`.`UploadedAt`, `r0`.`UploadedBy`, `r0`.`Url`, `r0`.`Views`
+      FROM `ResourceReports` AS `r`
+      INNER JOIN `Resources` AS `r0` ON `r`.`ResourceId` = `r0`.`ResourceId`
+      WHERE `r`.`ReportId` = @__id_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (5ms) [Parameters=[@p0='?' (DbType = DateTime), @p1='?' (DbType = Boolean), @p2='?' (Size = 300), @p3='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      INSERT INTO `Notifications` (`CreatedAt`, `IsRead`, `Message`, `UserId`)
+      VALUES (@p0, @p1, @p2, @p3);
+      SELECT `NotificationId`
+      FROM `Notifications`
+      WHERE ROW_COUNT() = 1 AND `NotificationId` = LAST_INSERT_ID();
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__resourceId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT `b`.`BookmarkId`, `b`.`CreatedAt`, `b`.`ResourceId`, `b`.`UserId`
+      FROM `Bookmarks` AS `b`
+      WHERE `b`.`ResourceId` = @__resourceId_0
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__resourceId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT `c`.`CommentId`, `c`.`CommentText`, `c`.`CreatedAt`, `c`.`ResourceId`, `c`.`UserId`
+      FROM `Comments` AS `c`
+      WHERE `c`.`ResourceId` = @__resourceId_0
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__resourceId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT `r`.`RatingId`, `r`.`IsExpert`, `r`.`RatingValue`, `r`.`ResourceId`, `r`.`UserId`
+      FROM `Ratings` AS `r`
+      WHERE `r`.`ResourceId` = @__resourceId_0
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__resourceId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT `r`.`ReportId`, `r`.`CreatedAt`, `r`.`IsExpertReport`, `r`.`IsResolved`, `r`.`Reason`, `r`.`ReportedByUserId`, `r`.`ResourceId`, `r`.`Status`
+      FROM `ResourceReports` AS `r`
+      WHERE `r`.`ResourceId` = @__resourceId_0
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (5ms) [Parameters=[@p0='?' (DbType = Int32), @p1='?' (DbType = Int32), @p2='?' (DbType = Int32), @p3='?' (DbType = Int32), @p4='?' (DbType = Int32), @p5='?' (DbType = Int32), @p6='?' (DbType = Int32), @p7='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      DELETE FROM `Bookmarks`
+      WHERE `BookmarkId` = @p0;
+      SELECT ROW_COUNT();
+      
+      DELETE FROM `Comments`
+      WHERE `CommentId` = @p1;
+      SELECT ROW_COUNT();
+      
+      DELETE FROM `Comments`
+      WHERE `CommentId` = @p2;
+      SELECT ROW_COUNT();
+      
+      DELETE FROM `Comments`
+      WHERE `CommentId` = @p3;
+      SELECT ROW_COUNT();
+      
+      DELETE FROM `Ratings`
+      WHERE `RatingId` = @p4;
+      SELECT ROW_COUNT();
+      
+      DELETE FROM `Ratings`
+      WHERE `RatingId` = @p5;
+      SELECT ROW_COUNT();
+      
+      DELETE FROM `ResourceReports`
+      WHERE `ReportId` = @p6;
+      SELECT ROW_COUNT();
+      
+      DELETE FROM `Resources`
+      WHERE `ResourceId` = @p7;
+      SELECT ROW_COUNT();
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (18ms) [Parameters=[@p0='?' (DbType = DateTime), @p1='?' (DbType = Boolean), @p2='?' (Size = 300), @p3='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      INSERT INTO `Notifications` (`CreatedAt`, `IsRead`, `Message`, `UserId`)
+      VALUES (@p0, @p1, @p2, @p3);
+      SELECT `NotificationId`
+      FROM `Notifications`
+      WHERE ROW_COUNT() = 1 AND `NotificationId` = LAST_INSERT_ID();
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (5ms) [Parameters=[@p0='?' (DbType = DateTime), @p1='?' (DbType = Boolean), @p2='?' (Size = 300), @p3='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      INSERT INTO `Notifications` (`CreatedAt`, `IsRead`, `Message`, `UserId`)
+      VALUES (@p0, @p1, @p2, @p3);
+      SELECT `NotificationId`
+      FROM `Notifications`
+      WHERE ROW_COUNT() = 1 AND `NotificationId` = LAST_INSERT_ID();
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT `u`.`UserId`, `u`.`CredentialDescription`, `u`.`Email`, `u`.`IsActive`, `u`.`IsApprovedExpert`, `u`.`IsDeactivated`, `u`.`JoinedAt`, `u`.`Name`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UnderReviewCount`, `u`.`WarningCount`
+      FROM `Users` AS `u`
+      WHERE `u`.`UserId` = @__userId_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='120']
+      SELECT `r`.`ReportId`, `r`.`ResourceId`, `r0`.`Title` AS `ResourceTitle`, `u`.`Name` AS `ReportedByName`, `r`.`Reason`, `r`.`CreatedAt`, `r`.`IsExpertReport`
+      FROM `ResourceReports` AS `r`
+      INNER JOIN `Resources` AS `r0` ON `r`.`ResourceId` = `r0`.`ResourceId`
+      INNER JOIN `Users` AS `u` ON `r`.`ReportedByUserId` = `u`.`UserId`
+      WHERE NOT (`r`.`IsResolved`)
+      ORDER BY `r`.`CreatedAt` DESC
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__currentUserId_Value_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT COUNT(*)
+      FROM `Notifications` AS `n`
+      WHERE (`n`.`UserId` = @__currentUserId_Value_0) AND NOT (`n`.`IsRead`)
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='120']
+      SELECT COUNT(*)
+      FROM `ResourceReports` AS `r`
+      WHERE NOT (`r`.`IsResolved`)
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__currentUserId_Value_0='?' (DbType = Int32), @__p_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT `n`.`NotificationId`, `n`.`CreatedAt`, `n`.`IsRead`, `n`.`Message`, `n`.`UserId`
+      FROM `Notifications` AS `n`
+      WHERE (`n`.`UserId` = @__currentUserId_Value_0) AND NOT (`n`.`IsRead`)
+      ORDER BY `n`.`CreatedAt` DESC
+      LIMIT @__p_1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT `u`.`UserId`, `u`.`CredentialDescription`, `u`.`Email`, `u`.`IsActive`, `u`.`IsApprovedExpert`, `u`.`IsDeactivated`, `u`.`JoinedAt`, `u`.`Name`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UnderReviewCount`, `u`.`WarningCount`
+      FROM `Users` AS `u`
+      WHERE `u`.`UserId` = @__userId_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT `u`.`UserId`, `u`.`CredentialDescription`, `u`.`Email`, `u`.`IsActive`, `u`.`IsApprovedExpert`, `u`.`IsDeactivated`, `u`.`JoinedAt`, `u`.`Name`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UnderReviewCount`, `u`.`WarningCount`
+      FROM `Users` AS `u`
+      WHERE `u`.`UserId` = @__userId_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT `u`.`UserId`, `u`.`CredentialDescription`, `u`.`Email`, `u`.`IsActive`, `u`.`IsApprovedExpert`, `u`.`IsDeactivated`, `u`.`JoinedAt`, `u`.`Name`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UnderReviewCount`, `u`.`WarningCount`
+      FROM `Users` AS `u`
+      WHERE `u`.`UserId` = @__userId_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT `u`.`UserId`, `u`.`CredentialDescription`, `u`.`Email`, `u`.`IsActive`, `u`.`IsApprovedExpert`, `u`.`IsDeactivated`, `u`.`JoinedAt`, `u`.`Name`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UnderReviewCount`, `u`.`WarningCount`
+      FROM `Users` AS `u`
+      WHERE `u`.`UserId` = @__userId_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (83ms) [Parameters=[@__normalizedSubject_0='?' (Size = 100)], CommandType='Text', CommandTimeout='120']
+      SELECT `r`.`ResourceId`, `r`.`ApprovedReportCount`, `r`.`Description`, `r`.`PendingExpertReview`, `r`.`RejectionReason`, `r`.`ReportWarningIssued`, `r`.`Score`, `r`.`Status`, `r`.`Subject`, `r`.`Title`, `r`.`UnderReview`, `r`.`UnderReviewCount`, `r`.`UploadedAt`, `r`.`UploadedBy`, `r`.`Url`, `r`.`Views`, `u`.`UserId`, `u`.`CredentialDescription`, `u`.`Email`, `u`.`IsActive`, `u`.`IsApprovedExpert`, `u`.`IsDeactivated`, `u`.`JoinedAt`, `u`.`Name`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UnderReviewCount`, `u`.`WarningCount`, `r0`.`RatingId`, `r0`.`IsExpert`, `r0`.`RatingValue`, `r0`.`ResourceId`, `r0`.`UserId`, `b`.`BookmarkId`, `b`.`CreatedAt`, `b`.`ResourceId`, `b`.`UserId`
+      FROM `Resources` AS `r`
+      INNER JOIN `Users` AS `u` ON `r`.`UploadedBy` = `u`.`UserId`
+      LEFT JOIN `Ratings` AS `r0` ON `r`.`ResourceId` = `r0`.`ResourceId`
+      LEFT JOIN `Bookmarks` AS `b` ON `r`.`ResourceId` = `b`.`ResourceId`
+      WHERE (`r`.`Status` = 'Approved') AND (`r`.`Subject` = @__normalizedSubject_0)
+      ORDER BY `r`.`ResourceId`, `u`.`UserId`, `r0`.`RatingId`
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (38ms) [Parameters=[], CommandType='Text', CommandTimeout='120']
+      SELECT `t`.`Subject`
+      FROM (
+          SELECT DISTINCT `r`.`Subject`
+          FROM `Resources` AS `r`
+          WHERE `r`.`Status` = 'Approved'
+      ) AS `t`
+      ORDER BY `t`.`Subject`
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__currentUserId_Value_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT COUNT(*)
+      FROM `Notifications` AS `n`
+      WHERE (`n`.`UserId` = @__currentUserId_Value_0) AND NOT (`n`.`IsRead`)
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__currentUserId_Value_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT COUNT(*)
+      FROM `Bookmarks` AS `b`
+      INNER JOIN `Resources` AS `r` ON `b`.`ResourceId` = `r`.`ResourceId`
+      WHERE (`b`.`UserId` = @__currentUserId_Value_0) AND (`r`.`Status` = 'Approved')
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT `u`.`UserId`, `u`.`CredentialDescription`, `u`.`Email`, `u`.`IsActive`, `u`.`IsApprovedExpert`, `u`.`IsDeactivated`, `u`.`JoinedAt`, `u`.`Name`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UnderReviewCount`, `u`.`WarningCount`
+      FROM `Users` AS `u`
+      WHERE `u`.`UserId` = @__userId_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT `u`.`UserId`, `u`.`CredentialDescription`, `u`.`Email`, `u`.`IsActive`, `u`.`IsApprovedExpert`, `u`.`IsDeactivated`, `u`.`JoinedAt`, `u`.`Name`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UnderReviewCount`, `u`.`WarningCount`
+      FROM `Users` AS `u`
+      WHERE `u`.`UserId` = @__userId_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT `n`.`NotificationId`, `n`.`CreatedAt`, `n`.`IsRead`, `n`.`Message`, `n`.`UserId`
+      FROM `Notifications` AS `n`
+      WHERE (`n`.`UserId` = @__userId_0) AND NOT (`n`.`IsRead`)
+      ORDER BY `n`.`CreatedAt` DESC
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT `u`.`UserId`, `u`.`CredentialDescription`, `u`.`Email`, `u`.`IsActive`, `u`.`IsApprovedExpert`, `u`.`IsDeactivated`, `u`.`JoinedAt`, `u`.`Name`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UnderReviewCount`, `u`.`WarningCount`
+      FROM `Users` AS `u`
+      WHERE `u`.`UserId` = @__userId_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT `u`.`UserId`, `u`.`CredentialDescription`, `u`.`Email`, `u`.`IsActive`, `u`.`IsApprovedExpert`, `u`.`IsDeactivated`, `u`.`JoinedAt`, `u`.`Name`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UnderReviewCount`, `u`.`WarningCount`
+      FROM `Users` AS `u`
+      WHERE `u`.`UserId` = @__userId_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (75ms) [Parameters=[], CommandType='Text', CommandTimeout='120']
+      SELECT `r`.`ResourceId`, `r`.`ApprovedReportCount`, `r`.`Description`, `r`.`PendingExpertReview`, `r`.`RejectionReason`, `r`.`ReportWarningIssued`, `r`.`Score`, `r`.`Status`, `r`.`Subject`, `r`.`Title`, `r`.`UnderReview`, `r`.`UnderReviewCount`, `r`.`UploadedAt`, `r`.`UploadedBy`, `r`.`Url`, `r`.`Views`, `u`.`UserId`, `u`.`CredentialDescription`, `u`.`Email`, `u`.`IsActive`, `u`.`IsApprovedExpert`, `u`.`IsDeactivated`, `u`.`JoinedAt`, `u`.`Name`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UnderReviewCount`, `u`.`WarningCount`, `r0`.`RatingId`, `r0`.`IsExpert`, `r0`.`RatingValue`, `r0`.`ResourceId`, `r0`.`UserId`, `b`.`BookmarkId`, `b`.`CreatedAt`, `b`.`ResourceId`, `b`.`UserId`
+      FROM `Resources` AS `r`
+      INNER JOIN `Users` AS `u` ON `r`.`UploadedBy` = `u`.`UserId`
+      LEFT JOIN `Ratings` AS `r0` ON `r`.`ResourceId` = `r0`.`ResourceId`
+      LEFT JOIN `Bookmarks` AS `b` ON `r`.`ResourceId` = `b`.`ResourceId`
+      WHERE `r`.`Status` = 'Approved'
+      ORDER BY `r`.`ResourceId`, `u`.`UserId`, `r0`.`RatingId`
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__currentUserId_Value_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT COUNT(*)
+      FROM `Notifications` AS `n`
+      WHERE (`n`.`UserId` = @__currentUserId_Value_0) AND NOT (`n`.`IsRead`)
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__currentUserId_Value_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT COUNT(*)
+      FROM `Bookmarks` AS `b`
+      INNER JOIN `Resources` AS `r` ON `b`.`ResourceId` = `r`.`ResourceId`
+      WHERE (`b`.`UserId` = @__currentUserId_Value_0) AND (`r`.`Status` = 'Approved')
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT `u`.`UserId`, `u`.`CredentialDescription`, `u`.`Email`, `u`.`IsActive`, `u`.`IsApprovedExpert`, `u`.`IsDeactivated`, `u`.`JoinedAt`, `u`.`Name`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UnderReviewCount`, `u`.`WarningCount`
+      FROM `Users` AS `u`
+      WHERE `u`.`UserId` = @__userId_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT `u`.`UserId`, `u`.`CredentialDescription`, `u`.`Email`, `u`.`IsActive`, `u`.`IsApprovedExpert`, `u`.`IsDeactivated`, `u`.`JoinedAt`, `u`.`Name`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UnderReviewCount`, `u`.`WarningCount`
+      FROM `Users` AS `u`
+      WHERE `u`.`UserId` = @__userId_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT `n`.`NotificationId`, `n`.`CreatedAt`, `n`.`IsRead`, `n`.`Message`, `n`.`UserId`
+      FROM `Notifications` AS `n`
+      WHERE (`n`.`UserId` = @__userId_0) AND NOT (`n`.`IsRead`)
+      ORDER BY `n`.`CreatedAt` DESC
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT `u`.`UserId`, `u`.`CredentialDescription`, `u`.`Email`, `u`.`IsActive`, `u`.`IsApprovedExpert`, `u`.`IsDeactivated`, `u`.`JoinedAt`, `u`.`Name`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UnderReviewCount`, `u`.`WarningCount`
+      FROM `Users` AS `u`
+      WHERE `u`.`UserId` = @__userId_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT `u`.`UserId`, `u`.`CredentialDescription`, `u`.`Email`, `u`.`IsActive`, `u`.`IsApprovedExpert`, `u`.`IsDeactivated`, `u`.`JoinedAt`, `u`.`Name`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UnderReviewCount`, `u`.`WarningCount`
+      FROM `Users` AS `u`
+      WHERE `u`.`UserId` = @__userId_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (20ms) [Parameters=[], CommandType='Text', CommandTimeout='120']
+      SELECT `r`.`ResourceId`, `r`.`ApprovedReportCount`, `r`.`Description`, `r`.`PendingExpertReview`, `r`.`RejectionReason`, `r`.`ReportWarningIssued`, `r`.`Score`, `r`.`Status`, `r`.`Subject`, `r`.`Title`, `r`.`UnderReview`, `r`.`UnderReviewCount`, `r`.`UploadedAt`, `r`.`UploadedBy`, `r`.`Url`, `r`.`Views`, `u`.`UserId`, `u`.`CredentialDescription`, `u`.`Email`, `u`.`IsActive`, `u`.`IsApprovedExpert`, `u`.`IsDeactivated`, `u`.`JoinedAt`, `u`.`Name`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UnderReviewCount`, `u`.`WarningCount`, `r0`.`RatingId`, `r0`.`IsExpert`, `r0`.`RatingValue`, `r0`.`ResourceId`, `r0`.`UserId`, `b`.`BookmarkId`, `b`.`CreatedAt`, `b`.`ResourceId`, `b`.`UserId`
+      FROM `Resources` AS `r`
+      INNER JOIN `Users` AS `u` ON `r`.`UploadedBy` = `u`.`UserId`
+      LEFT JOIN `Ratings` AS `r0` ON `r`.`ResourceId` = `r0`.`ResourceId`
+      LEFT JOIN `Bookmarks` AS `b` ON `r`.`ResourceId` = `b`.`ResourceId`
+      WHERE `r`.`Status` = 'Approved'
+      ORDER BY `r`.`ResourceId`, `u`.`UserId`, `r0`.`RatingId`
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (40ms) [Parameters=[], CommandType='Text', CommandTimeout='120']
+      SELECT `t`.`Subject`
+      FROM (
+          SELECT DISTINCT `r`.`Subject`
+          FROM `Resources` AS `r`
+          WHERE `r`.`Status` = 'Approved'
+      ) AS `t`
+      ORDER BY `t`.`Subject`
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__currentUserId_Value_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT COUNT(*)
+      FROM `Notifications` AS `n`
+      WHERE (`n`.`UserId` = @__currentUserId_Value_0) AND NOT (`n`.`IsRead`)
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__currentUserId_Value_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT COUNT(*)
+      FROM `Bookmarks` AS `b`
+      INNER JOIN `Resources` AS `r` ON `b`.`ResourceId` = `r`.`ResourceId`
+      WHERE (`b`.`UserId` = @__currentUserId_Value_0) AND (`r`.`Status` = 'Approved')
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT `u`.`UserId`, `u`.`CredentialDescription`, `u`.`Email`, `u`.`IsActive`, `u`.`IsApprovedExpert`, `u`.`IsDeactivated`, `u`.`JoinedAt`, `u`.`Name`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UnderReviewCount`, `u`.`WarningCount`
+      FROM `Users` AS `u`
+      WHERE `u`.`UserId` = @__userId_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT `u`.`UserId`, `u`.`CredentialDescription`, `u`.`Email`, `u`.`IsActive`, `u`.`IsApprovedExpert`, `u`.`IsDeactivated`, `u`.`JoinedAt`, `u`.`Name`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UnderReviewCount`, `u`.`WarningCount`
+      FROM `Users` AS `u`
+      WHERE `u`.`UserId` = @__userId_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT `n`.`NotificationId`, `n`.`CreatedAt`, `n`.`IsRead`, `n`.`Message`, `n`.`UserId`
+      FROM `Notifications` AS `n`
+      WHERE (`n`.`UserId` = @__userId_0) AND NOT (`n`.`IsRead`)
+      ORDER BY `n`.`CreatedAt` DESC
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT `u`.`UserId`, `u`.`CredentialDescription`, `u`.`Email`, `u`.`IsActive`, `u`.`IsApprovedExpert`, `u`.`IsDeactivated`, `u`.`JoinedAt`, `u`.`Name`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UnderReviewCount`, `u`.`WarningCount`
+      FROM `Users` AS `u`
+      WHERE `u`.`UserId` = @__userId_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT `u`.`UserId`, `u`.`CredentialDescription`, `u`.`Email`, `u`.`IsActive`, `u`.`IsApprovedExpert`, `u`.`IsDeactivated`, `u`.`JoinedAt`, `u`.`Name`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UnderReviewCount`, `u`.`WarningCount`
+      FROM `Users` AS `u`
+      WHERE `u`.`UserId` = @__userId_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__userId_Value_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT `n`.`NotificationId`, `n`.`CreatedAt`, `n`.`IsRead`, `n`.`Message`, `n`.`UserId`
+      FROM `Notifications` AS `n`
+      WHERE `n`.`UserId` = @__userId_Value_0
+      ORDER BY `n`.`CreatedAt` DESC
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT `n`.`NotificationId`, `n`.`CreatedAt`, `n`.`IsRead`, `n`.`Message`, `n`.`UserId`
+      FROM `Notifications` AS `n`
+      WHERE (`n`.`UserId` = @__userId_0) AND NOT (`n`.`IsRead`)
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (41ms) [Parameters=[@p1='?' (DbType = Int32), @p0='?' (DbType = Boolean), @p3='?' (DbType = Int32), @p2='?' (DbType = Boolean)], CommandType='Text', CommandTimeout='120']
+      UPDATE `Notifications` SET `IsRead` = @p0
+      WHERE `NotificationId` = @p1;
+      SELECT ROW_COUNT();
+      
+      UPDATE `Notifications` SET `IsRead` = @p2
+      WHERE `NotificationId` = @p3;
+      SELECT ROW_COUNT();
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__currentUserId_Value_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT COUNT(*)
+      FROM `Notifications` AS `n`
+      WHERE (`n`.`UserId` = @__currentUserId_Value_0) AND NOT (`n`.`IsRead`)
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__currentUserId_Value_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT COUNT(*)
+      FROM `Bookmarks` AS `b`
+      INNER JOIN `Resources` AS `r` ON `b`.`ResourceId` = `r`.`ResourceId`
+      WHERE (`b`.`UserId` = @__currentUserId_Value_0) AND (`r`.`Status` = 'Approved')
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT `u`.`UserId`, `u`.`CredentialDescription`, `u`.`Email`, `u`.`IsActive`, `u`.`IsApprovedExpert`, `u`.`IsDeactivated`, `u`.`JoinedAt`, `u`.`Name`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UnderReviewCount`, `u`.`WarningCount`
+      FROM `Users` AS `u`
+      WHERE `u`.`UserId` = @__userId_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT `u`.`UserId`, `u`.`CredentialDescription`, `u`.`Email`, `u`.`IsActive`, `u`.`IsApprovedExpert`, `u`.`IsDeactivated`, `u`.`JoinedAt`, `u`.`Name`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UnderReviewCount`, `u`.`WarningCount`
+      FROM `Users` AS `u`
+      WHERE `u`.`UserId` = @__userId_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT `n`.`NotificationId`, `n`.`CreatedAt`, `n`.`IsRead`, `n`.`Message`, `n`.`UserId`
+      FROM `Notifications` AS `n`
+      WHERE (`n`.`UserId` = @__userId_0) AND NOT (`n`.`IsRead`)
+      ORDER BY `n`.`CreatedAt` DESC
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT `u`.`UserId`, `u`.`CredentialDescription`, `u`.`Email`, `u`.`IsActive`, `u`.`IsApprovedExpert`, `u`.`IsDeactivated`, `u`.`JoinedAt`, `u`.`Name`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UnderReviewCount`, `u`.`WarningCount`
+      FROM `Users` AS `u`
+      WHERE `u`.`UserId` = @__userId_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT `n`.`NotificationId`, `n`.`CreatedAt`, `n`.`IsRead`, `n`.`Message`, `n`.`UserId`
+      FROM `Notifications` AS `n`
+      WHERE (`n`.`UserId` = @__userId_0) AND NOT (`n`.`IsRead`)
+      ORDER BY `n`.`CreatedAt` DESC
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT `u`.`UserId`, `u`.`CredentialDescription`, `u`.`Email`, `u`.`IsActive`, `u`.`IsApprovedExpert`, `u`.`IsDeactivated`, `u`.`JoinedAt`, `u`.`Name`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UnderReviewCount`, `u`.`WarningCount`
+      FROM `Users` AS `u`
+      WHERE `u`.`UserId` = @__userId_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT `u`.`UserId`, `u`.`CredentialDescription`, `u`.`Email`, `u`.`IsActive`, `u`.`IsApprovedExpert`, `u`.`IsDeactivated`, `u`.`JoinedAt`, `u`.`Name`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UnderReviewCount`, `u`.`WarningCount`
+      FROM `Users` AS `u`
+      WHERE `u`.`UserId` = @__userId_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@__userId_Value_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT `b`.`ResourceId`, `r`.`Title`, `r`.`Description`, `r`.`Subject`, `r`.`Url`, `u`.`Name` AS `UploadedByName`, `r`.`UploadedAt`, `r`.`Views`, COALESCE((
+          SELECT AVG(CAST(`r0`.`RatingValue` AS double))
+          FROM `Ratings` AS `r0`
+          WHERE `r`.`ResourceId` = `r0`.`ResourceId`), 0.0) AS `AverageRating`, (
+          SELECT COUNT(*)
+          FROM `Bookmarks` AS `b0`
+          WHERE `r`.`ResourceId` = `b0`.`ResourceId`) AS `BookmarkCount`, ((COALESCE((
+          SELECT AVG(CAST(`r1`.`RatingValue` AS double))
+          FROM `Ratings` AS `r1`
+          WHERE `r`.`ResourceId` = `r1`.`ResourceId`), 0.0) * 2.0) + CAST((
+          SELECT COUNT(*)
+          FROM `Bookmarks` AS `b1`
+          WHERE `r`.`ResourceId` = `b1`.`ResourceId`) AS double)) + CAST(`r`.`Views` AS double) AS `PopularityScore`, `r`.`Status`, `r`.`RejectionReason`, `b`.`CreatedAt` AS `BookmarkedAt`, `r`.`PendingExpertReview`
+      FROM `Bookmarks` AS `b`
+      INNER JOIN `Resources` AS `r` ON `b`.`ResourceId` = `r`.`ResourceId`
+      INNER JOIN `Users` AS `u` ON `r`.`UploadedBy` = `u`.`UserId`
+      WHERE (`b`.`UserId` = @__userId_Value_0) AND (`r`.`Status` = 'Approved')
+      ORDER BY `b`.`CreatedAt` DESC
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__currentUserId_Value_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT COUNT(*)
+      FROM `Notifications` AS `n`
+      WHERE (`n`.`UserId` = @__currentUserId_Value_0) AND NOT (`n`.`IsRead`)
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__currentUserId_Value_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT COUNT(*)
+      FROM `Bookmarks` AS `b`
+      INNER JOIN `Resources` AS `r` ON `b`.`ResourceId` = `r`.`ResourceId`
+      WHERE (`b`.`UserId` = @__currentUserId_Value_0) AND (`r`.`Status` = 'Approved')
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT `u`.`UserId`, `u`.`CredentialDescription`, `u`.`Email`, `u`.`IsActive`, `u`.`IsApprovedExpert`, `u`.`IsDeactivated`, `u`.`JoinedAt`, `u`.`Name`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UnderReviewCount`, `u`.`WarningCount`
+      FROM `Users` AS `u`
+      WHERE `u`.`UserId` = @__userId_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT `u`.`UserId`, `u`.`CredentialDescription`, `u`.`Email`, `u`.`IsActive`, `u`.`IsApprovedExpert`, `u`.`IsDeactivated`, `u`.`JoinedAt`, `u`.`Name`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UnderReviewCount`, `u`.`WarningCount`
+      FROM `Users` AS `u`
+      WHERE `u`.`UserId` = @__userId_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT `n`.`NotificationId`, `n`.`CreatedAt`, `n`.`IsRead`, `n`.`Message`, `n`.`UserId`
+      FROM `Notifications` AS `n`
+      WHERE (`n`.`UserId` = @__userId_0) AND NOT (`n`.`IsRead`)
+      ORDER BY `n`.`CreatedAt` DESC
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT `u`.`UserId`, `u`.`CredentialDescription`, `u`.`Email`, `u`.`IsActive`, `u`.`IsApprovedExpert`, `u`.`IsDeactivated`, `u`.`JoinedAt`, `u`.`Name`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UnderReviewCount`, `u`.`WarningCount`
+      FROM `Users` AS `u`
+      WHERE `u`.`UserId` = @__userId_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT `u`.`UserId`, `u`.`CredentialDescription`, `u`.`Email`, `u`.`IsActive`, `u`.`IsApprovedExpert`, `u`.`IsDeactivated`, `u`.`JoinedAt`, `u`.`Name`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UnderReviewCount`, `u`.`WarningCount`
+      FROM `Users` AS `u`
+      WHERE `u`.`UserId` = @__userId_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT `u`.`UserId`, `u`.`CredentialDescription`, `u`.`Email`, `u`.`IsActive`, `u`.`IsApprovedExpert`, `u`.`IsDeactivated`, `u`.`JoinedAt`, `u`.`Name`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UnderReviewCount`, `u`.`WarningCount`
+      FROM `Users` AS `u`
+      WHERE `u`.`UserId` = @__userId_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (85ms) [Parameters=[], CommandType='Text', CommandTimeout='120']
+      SELECT `r`.`ResourceId`, `r`.`ApprovedReportCount`, `r`.`Description`, `r`.`PendingExpertReview`, `r`.`RejectionReason`, `r`.`ReportWarningIssued`, `r`.`Score`, `r`.`Status`, `r`.`Subject`, `r`.`Title`, `r`.`UnderReview`, `r`.`UnderReviewCount`, `r`.`UploadedAt`, `r`.`UploadedBy`, `r`.`Url`, `r`.`Views`, `u`.`UserId`, `u`.`CredentialDescription`, `u`.`Email`, `u`.`IsActive`, `u`.`IsApprovedExpert`, `u`.`IsDeactivated`, `u`.`JoinedAt`, `u`.`Name`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UnderReviewCount`, `u`.`WarningCount`, `r0`.`RatingId`, `r0`.`IsExpert`, `r0`.`RatingValue`, `r0`.`ResourceId`, `r0`.`UserId`, `b`.`BookmarkId`, `b`.`CreatedAt`, `b`.`ResourceId`, `b`.`UserId`
+      FROM `Resources` AS `r`
+      INNER JOIN `Users` AS `u` ON `r`.`UploadedBy` = `u`.`UserId`
+      LEFT JOIN `Ratings` AS `r0` ON `r`.`ResourceId` = `r0`.`ResourceId`
+      LEFT JOIN `Bookmarks` AS `b` ON `r`.`ResourceId` = `b`.`ResourceId`
+      WHERE `r`.`Status` = 'Approved'
+      ORDER BY `r`.`ResourceId`, `u`.`UserId`, `r0`.`RatingId`
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__currentUserId_Value_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT COUNT(*)
+      FROM `Notifications` AS `n`
+      WHERE (`n`.`UserId` = @__currentUserId_Value_0) AND NOT (`n`.`IsRead`)
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__currentUserId_Value_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT COUNT(*)
+      FROM `Bookmarks` AS `b`
+      INNER JOIN `Resources` AS `r` ON `b`.`ResourceId` = `r`.`ResourceId`
+      WHERE (`b`.`UserId` = @__currentUserId_Value_0) AND (`r`.`Status` = 'Approved')
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT `u`.`UserId`, `u`.`CredentialDescription`, `u`.`Email`, `u`.`IsActive`, `u`.`IsApprovedExpert`, `u`.`IsDeactivated`, `u`.`JoinedAt`, `u`.`Name`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UnderReviewCount`, `u`.`WarningCount`
+      FROM `Users` AS `u`
+      WHERE `u`.`UserId` = @__userId_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT `u`.`UserId`, `u`.`CredentialDescription`, `u`.`Email`, `u`.`IsActive`, `u`.`IsApprovedExpert`, `u`.`IsDeactivated`, `u`.`JoinedAt`, `u`.`Name`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UnderReviewCount`, `u`.`WarningCount`
+      FROM `Users` AS `u`
+      WHERE `u`.`UserId` = @__userId_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT `n`.`NotificationId`, `n`.`CreatedAt`, `n`.`IsRead`, `n`.`Message`, `n`.`UserId`
+      FROM `Notifications` AS `n`
+      WHERE (`n`.`UserId` = @__userId_0) AND NOT (`n`.`IsRead`)
+      ORDER BY `n`.`CreatedAt` DESC
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT `u`.`UserId`, `u`.`CredentialDescription`, `u`.`Email`, `u`.`IsActive`, `u`.`IsApprovedExpert`, `u`.`IsDeactivated`, `u`.`JoinedAt`, `u`.`Name`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UnderReviewCount`, `u`.`WarningCount`
+      FROM `Users` AS `u`
+      WHERE `u`.`UserId` = @__userId_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT `u`.`UserId`, `u`.`CredentialDescription`, `u`.`Email`, `u`.`IsActive`, `u`.`IsApprovedExpert`, `u`.`IsDeactivated`, `u`.`JoinedAt`, `u`.`Name`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UnderReviewCount`, `u`.`WarningCount`
+      FROM `Users` AS `u`
+      WHERE `u`.`UserId` = @__userId_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT `n`.`NotificationId`, `n`.`CreatedAt`, `n`.`IsRead`, `n`.`Message`, `n`.`UserId`
+      FROM `Notifications` AS `n`
+      WHERE (`n`.`UserId` = @__userId_0) AND NOT (`n`.`IsRead`)
+      ORDER BY `n`.`CreatedAt` DESC
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT `u`.`UserId`, `u`.`CredentialDescription`, `u`.`Email`, `u`.`IsActive`, `u`.`IsApprovedExpert`, `u`.`IsDeactivated`, `u`.`JoinedAt`, `u`.`Name`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UnderReviewCount`, `u`.`WarningCount`
+      FROM `Users` AS `u`
+      WHERE `u`.`UserId` = @__userId_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (100ms) [Parameters=[@__id_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT `t`.`ResourceId`, `t`.`ApprovedReportCount`, `t`.`Description`, `t`.`PendingExpertReview`, `t`.`RejectionReason`, `t`.`ReportWarningIssued`, `t`.`Score`, `t`.`Status`, `t`.`Subject`, `t`.`Title`, `t`.`UnderReview`, `t`.`UnderReviewCount`, `t`.`UploadedAt`, `t`.`UploadedBy`, `t`.`Url`, `t`.`Views`, `t`.`UserId`, `t`.`CredentialDescription`, `t`.`Email`, `t`.`IsActive`, `t`.`IsApprovedExpert`, `t`.`IsDeactivated`, `t`.`JoinedAt`, `t`.`Name`, `t`.`PasswordHash`, `t`.`Role`, `t`.`UnderReviewCount0`, `t`.`WarningCount`, `t0`.`RatingId`, `t0`.`IsExpert`, `t0`.`RatingValue`, `t0`.`ResourceId`, `t0`.`UserId`, `t0`.`UserId0`, `t0`.`CredentialDescription`, `t0`.`Email`, `t0`.`IsActive`, `t0`.`IsApprovedExpert`, `t0`.`IsDeactivated`, `t0`.`JoinedAt`, `t0`.`Name`, `t0`.`PasswordHash`, `t0`.`Role`, `t0`.`UnderReviewCount`, `t0`.`WarningCount`, `b`.`BookmarkId`, `b`.`CreatedAt`, `b`.`ResourceId`, `b`.`UserId`, `t1`.`CommentId`, `t1`.`CommentText`, `t1`.`CreatedAt`, `t1`.`ResourceId`, `t1`.`UserId`, `t1`.`UserId0`, `t1`.`CredentialDescription`, `t1`.`Email`, `t1`.`IsActive`, `t1`.`IsApprovedExpert`, `t1`.`IsDeactivated`, `t1`.`JoinedAt`, `t1`.`Name`, `t1`.`PasswordHash`, `t1`.`Role`, `t1`.`UnderReviewCount`, `t1`.`WarningCount`
+      FROM (
+          SELECT `r`.`ResourceId`, `r`.`ApprovedReportCount`, `r`.`Description`, `r`.`PendingExpertReview`, `r`.`RejectionReason`, `r`.`ReportWarningIssued`, `r`.`Score`, `r`.`Status`, `r`.`Subject`, `r`.`Title`, `r`.`UnderReview`, `r`.`UnderReviewCount`, `r`.`UploadedAt`, `r`.`UploadedBy`, `r`.`Url`, `r`.`Views`, `u`.`UserId`, `u`.`CredentialDescription`, `u`.`Email`, `u`.`IsActive`, `u`.`IsApprovedExpert`, `u`.`IsDeactivated`, `u`.`JoinedAt`, `u`.`Name`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UnderReviewCount` AS `UnderReviewCount0`, `u`.`WarningCount`
+          FROM `Resources` AS `r`
+          INNER JOIN `Users` AS `u` ON `r`.`UploadedBy` = `u`.`UserId`
+          WHERE `r`.`ResourceId` = @__id_0
+          LIMIT 1
+      ) AS `t`
+      LEFT JOIN (
+          SELECT `r0`.`RatingId`, `r0`.`IsExpert`, `r0`.`RatingValue`, `r0`.`ResourceId`, `r0`.`UserId`, `u0`.`UserId` AS `UserId0`, `u0`.`CredentialDescription`, `u0`.`Email`, `u0`.`IsActive`, `u0`.`IsApprovedExpert`, `u0`.`IsDeactivated`, `u0`.`JoinedAt`, `u0`.`Name`, `u0`.`PasswordHash`, `u0`.`Role`, `u0`.`UnderReviewCount`, `u0`.`WarningCount`
+          FROM `Ratings` AS `r0`
+          INNER JOIN `Users` AS `u0` ON `r0`.`UserId` = `u0`.`UserId`
+      ) AS `t0` ON `t`.`ResourceId` = `t0`.`ResourceId`
+      LEFT JOIN `Bookmarks` AS `b` ON `t`.`ResourceId` = `b`.`ResourceId`
+      LEFT JOIN (
+          SELECT `c`.`CommentId`, `c`.`CommentText`, `c`.`CreatedAt`, `c`.`ResourceId`, `c`.`UserId`, `u1`.`UserId` AS `UserId0`, `u1`.`CredentialDescription`, `u1`.`Email`, `u1`.`IsActive`, `u1`.`IsApprovedExpert`, `u1`.`IsDeactivated`, `u1`.`JoinedAt`, `u1`.`Name`, `u1`.`PasswordHash`, `u1`.`Role`, `u1`.`UnderReviewCount`, `u1`.`WarningCount`
+          FROM `Comments` AS `c`
+          INNER JOIN `Users` AS `u1` ON `c`.`UserId` = `u1`.`UserId`
+      ) AS `t1` ON `t`.`ResourceId` = `t1`.`ResourceId`
+      ORDER BY `t`.`ResourceId`, `t`.`UserId`, `t0`.`RatingId`, `t0`.`UserId0`, `b`.`BookmarkId`, `t1`.`CommentId`
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (8ms) [Parameters=[@p1='?' (DbType = Int32), @p0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SET AUTOCOMMIT = 1;
+      UPDATE `Resources` SET `Views` = @p0
+      WHERE `ResourceId` = @p1;
+      SELECT ROW_COUNT();
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (13ms) [Parameters=[@__resourceId_0='?' (DbType = Int32), @__subject_1='?' (Size = 100)], CommandType='Text', CommandTimeout='120']
+      SELECT `r`.`ResourceId`, `r`.`ApprovedReportCount`, `r`.`Description`, `r`.`PendingExpertReview`, `r`.`RejectionReason`, `r`.`ReportWarningIssued`, `r`.`Score`, `r`.`Status`, `r`.`Subject`, `r`.`Title`, `r`.`UnderReview`, `r`.`UnderReviewCount`, `r`.`UploadedAt`, `r`.`UploadedBy`, `r`.`Url`, `r`.`Views`, `u`.`UserId`, `u`.`CredentialDescription`, `u`.`Email`, `u`.`IsActive`, `u`.`IsApprovedExpert`, `u`.`IsDeactivated`, `u`.`JoinedAt`, `u`.`Name`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UnderReviewCount`, `u`.`WarningCount`, `r0`.`RatingId`, `r0`.`IsExpert`, `r0`.`RatingValue`, `r0`.`ResourceId`, `r0`.`UserId`, `b`.`BookmarkId`, `b`.`CreatedAt`, `b`.`ResourceId`, `b`.`UserId`
+      FROM `Resources` AS `r`
+      INNER JOIN `Users` AS `u` ON `r`.`UploadedBy` = `u`.`UserId`
+      LEFT JOIN `Ratings` AS `r0` ON `r`.`ResourceId` = `r0`.`ResourceId`
+      LEFT JOIN `Bookmarks` AS `b` ON `r`.`ResourceId` = `b`.`ResourceId`
+      WHERE ((`r`.`Status` = 'Approved') AND (`r`.`ResourceId` <> @__resourceId_0)) AND (`r`.`Subject` = @__subject_1)
+      ORDER BY `r`.`ResourceId`, `u`.`UserId`, `r0`.`RatingId`
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__currentUserId_Value_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT COUNT(*)
+      FROM `Notifications` AS `n`
+      WHERE (`n`.`UserId` = @__currentUserId_Value_0) AND NOT (`n`.`IsRead`)
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__currentUserId_Value_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT COUNT(*)
+      FROM `Bookmarks` AS `b`
+      INNER JOIN `Resources` AS `r` ON `b`.`ResourceId` = `r`.`ResourceId`
+      WHERE (`b`.`UserId` = @__currentUserId_Value_0) AND (`r`.`Status` = 'Approved')
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT `u`.`UserId`, `u`.`CredentialDescription`, `u`.`Email`, `u`.`IsActive`, `u`.`IsApprovedExpert`, `u`.`IsDeactivated`, `u`.`JoinedAt`, `u`.`Name`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UnderReviewCount`, `u`.`WarningCount`
+      FROM `Users` AS `u`
+      WHERE `u`.`UserId` = @__userId_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT `u`.`UserId`, `u`.`CredentialDescription`, `u`.`Email`, `u`.`IsActive`, `u`.`IsApprovedExpert`, `u`.`IsDeactivated`, `u`.`JoinedAt`, `u`.`Name`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UnderReviewCount`, `u`.`WarningCount`
+      FROM `Users` AS `u`
+      WHERE `u`.`UserId` = @__userId_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT `n`.`NotificationId`, `n`.`CreatedAt`, `n`.`IsRead`, `n`.`Message`, `n`.`UserId`
+      FROM `Notifications` AS `n`
+      WHERE (`n`.`UserId` = @__userId_0) AND NOT (`n`.`IsRead`)
+      ORDER BY `n`.`CreatedAt` DESC
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT `u`.`UserId`, `u`.`CredentialDescription`, `u`.`Email`, `u`.`IsActive`, `u`.`IsApprovedExpert`, `u`.`IsDeactivated`, `u`.`JoinedAt`, `u`.`Name`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UnderReviewCount`, `u`.`WarningCount`
+      FROM `Users` AS `u`
+      WHERE `u`.`UserId` = @__userId_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT `u`.`UserId`, `u`.`CredentialDescription`, `u`.`Email`, `u`.`IsActive`, `u`.`IsApprovedExpert`, `u`.`IsDeactivated`, `u`.`JoinedAt`, `u`.`Name`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UnderReviewCount`, `u`.`WarningCount`
+      FROM `Users` AS `u`
+      WHERE `u`.`UserId` = @__userId_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT `u`.`UserId`, `u`.`CredentialDescription`, `u`.`Email`, `u`.`IsActive`, `u`.`IsApprovedExpert`, `u`.`IsDeactivated`, `u`.`JoinedAt`, `u`.`Name`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UnderReviewCount`, `u`.`WarningCount`
+      FROM `Users` AS `u`
+      WHERE `u`.`UserId` = @__userId_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT `n`.`NotificationId`, `n`.`CreatedAt`, `n`.`IsRead`, `n`.`Message`, `n`.`UserId`
+      FROM `Notifications` AS `n`
+      WHERE (`n`.`UserId` = @__userId_0) AND NOT (`n`.`IsRead`)
+      ORDER BY `n`.`CreatedAt` DESC
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT `u`.`UserId`, `u`.`CredentialDescription`, `u`.`Email`, `u`.`IsActive`, `u`.`IsApprovedExpert`, `u`.`IsDeactivated`, `u`.`JoinedAt`, `u`.`Name`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UnderReviewCount`, `u`.`WarningCount`
+      FROM `Users` AS `u`
+      WHERE `u`.`UserId` = @__userId_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT `n`.`NotificationId`, `n`.`CreatedAt`, `n`.`IsRead`, `n`.`Message`, `n`.`UserId`
+      FROM `Notifications` AS `n`
+      WHERE (`n`.`UserId` = @__userId_0) AND NOT (`n`.`IsRead`)
+      ORDER BY `n`.`CreatedAt` DESC
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT `u`.`UserId`, `u`.`CredentialDescription`, `u`.`Email`, `u`.`IsActive`, `u`.`IsApprovedExpert`, `u`.`IsDeactivated`, `u`.`JoinedAt`, `u`.`Name`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UnderReviewCount`, `u`.`WarningCount`
+      FROM `Users` AS `u`
+      WHERE `u`.`UserId` = @__userId_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT `u`.`UserId`, `u`.`CredentialDescription`, `u`.`Email`, `u`.`IsActive`, `u`.`IsApprovedExpert`, `u`.`IsDeactivated`, `u`.`JoinedAt`, `u`.`Name`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UnderReviewCount`, `u`.`WarningCount`
+      FROM `Users` AS `u`
+      WHERE `u`.`UserId` = @__userId_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT `n`.`NotificationId`, `n`.`CreatedAt`, `n`.`IsRead`, `n`.`Message`, `n`.`UserId`
+      FROM `Notifications` AS `n`
+      WHERE (`n`.`UserId` = @__userId_0) AND NOT (`n`.`IsRead`)
+      ORDER BY `n`.`CreatedAt` DESC
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT `u`.`UserId`, `u`.`CredentialDescription`, `u`.`Email`, `u`.`IsActive`, `u`.`IsApprovedExpert`, `u`.`IsDeactivated`, `u`.`JoinedAt`, `u`.`Name`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UnderReviewCount`, `u`.`WarningCount`
+      FROM `Users` AS `u`
+      WHERE `u`.`UserId` = @__userId_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT `n`.`NotificationId`, `n`.`CreatedAt`, `n`.`IsRead`, `n`.`Message`, `n`.`UserId`
+      FROM `Notifications` AS `n`
+      WHERE (`n`.`UserId` = @__userId_0) AND NOT (`n`.`IsRead`)
+      ORDER BY `n`.`CreatedAt` DESC
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT `u`.`UserId`, `u`.`CredentialDescription`, `u`.`Email`, `u`.`IsActive`, `u`.`IsApprovedExpert`, `u`.`IsDeactivated`, `u`.`JoinedAt`, `u`.`Name`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UnderReviewCount`, `u`.`WarningCount`
+      FROM `Users` AS `u`
+      WHERE `u`.`UserId` = @__userId_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT `u`.`UserId`, `u`.`CredentialDescription`, `u`.`Email`, `u`.`IsActive`, `u`.`IsApprovedExpert`, `u`.`IsDeactivated`, `u`.`JoinedAt`, `u`.`Name`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UnderReviewCount`, `u`.`WarningCount`
+      FROM `Users` AS `u`
+      WHERE `u`.`UserId` = @__userId_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT `n`.`NotificationId`, `n`.`CreatedAt`, `n`.`IsRead`, `n`.`Message`, `n`.`UserId`
+      FROM `Notifications` AS `n`
+      WHERE (`n`.`UserId` = @__userId_0) AND NOT (`n`.`IsRead`)
+      ORDER BY `n`.`CreatedAt` DESC
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT `u`.`UserId`, `u`.`CredentialDescription`, `u`.`Email`, `u`.`IsActive`, `u`.`IsApprovedExpert`, `u`.`IsDeactivated`, `u`.`JoinedAt`, `u`.`Name`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UnderReviewCount`, `u`.`WarningCount`
+      FROM `Users` AS `u`
+      WHERE `u`.`UserId` = @__userId_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__userId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='120']
+      SELECT `n`.`NotificationId`, `n`.`CreatedAt`, `n`.`IsRead`, `n`.`Message`, `n`.`UserId`
+      FROM `Notifications` AS `n`
+      WHERE (`n`.`UserId` = @__userId_0) AND NOT (`n`.`IsRead`)
+      ORDER BY `n`.`CreatedAt` DESC

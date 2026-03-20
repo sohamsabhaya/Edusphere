@@ -1,0 +1,60 @@
+@model EditResourceViewModel
+@{
+    ViewData["Title"] = "Edit Resource";
+}
+
+<section class="form-panel">
+    <div class="page-head">
+        <div>
+            <div class="section-kicker">Revise submission</div>
+            <h1 class="page-title">Edit resource details.</h1>
+            <p class="page-subtitle">Any edit sends the resource back to pending review, so the owner and admin flow stay consistent with the approval system already in the project.</p>
+        </div>
+        <div class="page-actions">
+            <a class="btn btn-outline-secondary" asp-action="Details" asp-route-id="@Model.ResourceId">Back to details</a>
+        </div>
+    </div>
+
+    <div class="alert alert-info">Editing this resource resets it to pending so it can be reviewed again.</div>
+
+    <section class="auth-card">
+        <form asp-action="Edit" asp-route-id="@Model.ResourceId" method="post" class="form-grid">
+            @Html.AntiForgeryToken()
+            <input asp-for="ResourceId" type="hidden" />
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div>
+                <label asp-for="Title" class="form-label"></label>
+                <input asp-for="Title" class="form-control" />
+                <span asp-validation-for="Title" class="text-danger"></span>
+            </div>
+
+            <div>
+                <label asp-for="Subject" class="form-label"></label>
+                <input asp-for="Subject" class="form-control" />
+                <span asp-validation-for="Subject" class="text-danger"></span>
+            </div>
+
+            <div>
+                <label asp-for="Url" class="form-label"></label>
+                <input asp-for="Url" class="form-control" />
+                <span asp-validation-for="Url" class="text-danger"></span>
+            </div>
+
+            <div>
+                <label asp-for="Description" class="form-label"></label>
+                <textarea asp-for="Description" class="form-control" rows="6"></textarea>
+                <span asp-validation-for="Description" class="text-danger"></span>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Save changes</button>
+                <a class="btn btn-outline-secondary" asp-action="Details" asp-route-id="@Model.ResourceId">Cancel</a>
+            </div>
+        </form>
+    </section>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

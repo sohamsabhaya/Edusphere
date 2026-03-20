@@ -1,0 +1,285 @@
+@model RegisterViewModel
+@{
+    ViewData["Title"] = "Register";
+}
+
+<section class="auth-shell">
+    <aside class="auth-aside">
+        <div class="auth-kicker">Create account</div>
+        <h1 class="auth-title">Join as a <em>student</em> or apply as an <em>expert</em>.</h1>
+        <p class="muted-copy">EduSphere supports two roles. Students can upload, bookmark, and rate. Experts get a weighted voice in content quality and can fast-track harmful resource removal.</p>
+        <div class="auth-feature-list">
+            <div class="auth-feature">
+                <strong>Upload and Rate</strong>
+                <span>Submit learning resources for review and rate approved content to help others find quality material.</span>
+            </div>
+            <div class="auth-feature">
+                <strong>Bookmarks and Alerts</strong>
+                <span>Save important resources and receive in-app updates when your submissions are reviewed.</span>
+            </div>
+            <div class="auth-feature">
+                <strong>Expert Contribution</strong>
+                <span>Apply as a subject expert to contribute weighted reviews and help maintain content quality.</span>
+            </div>
+            <div class="auth-feature">
+                <strong>Profile Tracking</strong>
+                <span>Track submissions, bookmarks, ratings, and account activity from your profile dashboard.</span>
+            </div>
+        </div>
+        <div class="auth-role-note">
+            <span class="role-note-label">Which role is right for you?</span>
+            <ul class="role-note-list">
+                <li><strong>Student</strong> - instant access, no review needed.</li>
+                <li><strong>Expert</strong> - activated after admin credential review.</li>
+            </ul>
+        </div>
+    </aside>
+
+    <section class="auth-card">
+        <div class="section-kicker">Join the platform</div>
+        <h2 class="section-title">Create your EduSphere account</h2>
+        <p class="section-subtitle">Create your account to start sharing, reviewing, and discovering trusted academic resources.</p>
+
+        <form asp-action="Register" method="post" class="form-grid">
+            @Html.AntiForgeryToken()
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div>
+                <label asp-for="Name" class="form-label"></label>
+                <input asp-for="Name" class="form-control" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+
+            <div>
+                <label asp-for="Email" class="form-label"></label>
+                <input asp-for="Email" class="form-control" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+
+            <div>
+                <label asp-for="Password" class="form-label"></label>
+                <input asp-for="Password" class="form-control" />
+                <span asp-validation-for="Password" class="text-danger"></span>
+            </div>
+
+            <div>
+                <label asp-for="ConfirmPassword" class="form-label"></label>
+                <input asp-for="ConfirmPassword" class="form-control" />
+                <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+            </div>
+            
+            <div class="mt-4">
+                <label class="form-label fw-bold">Select Account Role</label>
+                <div class="d-flex gap-3">
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" asp-for="Role" value="Student" id="role-student" checked>
+                        <label class="form-check-label" for="role-student">Student</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" asp-for="Role" value="Expert" id="role-expert">
+                        <label class="form-check-label" for="role-expert">Expert</label>
+                    </div>
+                </div>
+            </div>
+
+            <div id="expert-section" style="display: none; overflow: hidden; transition: max-height 0.4s ease-in-out, opacity 0.4s ease; max-height: 0; opacity: 0; margin-top: 1.5rem;">
+                <!-- Styled Subjects List -->
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <label class="form-label fw-bold mb-0">Select your expertise fields</label>
+                    <span class="badge bg-primary rounded-pill" id="subject-counter">0 subjects selected</span>
+                </div>
+                
+                <div class="subject-grid">
+                    @if (ViewBag.Subjects != null)
+                    {
+                        foreach (var subject in ViewBag.Subjects)
+                        {
+                            <div class="subject-item">
+                                <input type="checkbox" name="ExpertSubjects" value="@subject.SubjectId" id="subject-@subject.SubjectId" class="subject-checkbox visually-hidden" />
+                                <label class="subject-card" for="subject-@subject.SubjectId">
+                                    <div class="subject-card-inner">
+                                        <span class="subject-name">@subject.Name</span>
+                                        <div class="subject-check-icon">
+                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                                        </div>
+                                    </div>
+                                </label>
+                            </div>
+                        }
+                    }
+                </div>
+                
+                <div class="mt-3">
+                    <label asp-for="CredentialDescription" class="form-label fw-bold">Briefly describe your expertise / credentials (optional but recommended)</label>
+                    <textarea asp-for="CredentialDescription" class="form-control" rows="3" placeholder="e.g. Master's in Mathematics, 5 years teaching experience..."></textarea>
+                </div>
+            </div>
+
+            <div class="form-actions mt-4">
+                <button type="submit" class="btn btn-primary" id="btn-register">Register</button>
+                <a asp-action="Login" class="btn btn-outline-secondary">Already have an account</a>
+            </div>
+        </form>
+    </section>
+</section>
+
+<style>
+/* Feature 5 - Subject UI Specs */
+.subject-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 1.25rem;
+    margin-top: 1rem;
+}
+
+.subject-item {
+    position: relative;
+}
+
+.subject-card {
+    cursor: pointer;
+    display: block;
+    user-select: none;
+    margin: 0;
+}
+
+.subject-card-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.15rem 1.4rem;
+    border: 2px solid #eef1f8;
+    border-radius: 16px;
+    background: #fff;
+    color: #4f5f80;
+    font-weight: 700;
+    font-size: 0.95rem;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
+}
+
+.subject-card:hover .subject-card-inner {
+    border-color: #0d6efd;
+    background: #f8faff;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(13, 110, 253, 0.08);
+}
+
+.subject-checkbox:checked + .subject-card .subject-card-inner {
+    background: linear-gradient(135deg, #0d6efd, #0b5ed7);
+    border-color: #0b5ed7;
+    color: #fff;
+    box-shadow: 0 12px 24px rgba(13, 110, 253, 0.25);
+    transform: translateY(-2px);
+}
+
+.subject-check-icon {
+    width: 24px;
+    height: 24px;
+    background: rgba(0, 0, 0, 0.05);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0.3;
+    transition: all 0.3s ease;
+}
+
+.subject-checkbox:checked + .subject-card .subject-check-icon {
+    background: rgba(255, 255, 255, 0.2);
+    opacity: 1;
+    transform: scale(1.1);
+}
+
+.subject-check-icon svg {
+    color: currentColor;
+    width: 14px;
+    height: 14px;
+}
+
+.visually-hidden {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+}
+</style>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const roleRadios = document.querySelectorAll('input[name="Role"]');
+            const expertSection = document.getElementById('expert-section');
+            const checkboxes = document.querySelectorAll('.subject-checkbox');
+            const counter = document.getElementById('subject-counter');
+            const form = document.querySelector('form');
+            const btnRegister = document.getElementById('btn-register');
+
+            function toggleExpertSection() {
+                const isExpert = document.getElementById('role-expert').checked;
+                if (isExpert) {
+                    expertSection.style.display = 'block';
+                    // small delay to allow display:block to apply before animating opacity/height
+                    setTimeout(() => {
+                        expertSection.style.opacity = '1';
+                        expertSection.style.maxHeight = '1000px'; 
+                    }, 10);
+                } else {
+                    expertSection.style.opacity = '0';
+                    expertSection.style.maxHeight = '0px';
+                    setTimeout(() => {
+                        if (!document.getElementById('role-expert').checked) {
+                            expertSection.style.display = 'none';
+                        }
+                    }, 400); // Wait for transition
+                }
+                validateExpertForm();
+            }
+
+            function updateCounter() {
+                const checkedCount = document.querySelectorAll('.subject-checkbox:checked').length;
+                counter.textContent = `${checkedCount} subject${checkedCount !== 1 ? 's' : ''} selected`;
+                validateExpertForm();
+            }
+
+            function validateExpertForm() {
+                const isExpert = document.getElementById('role-expert').checked;
+                if (isExpert) {
+                    const checkedCount = document.querySelectorAll('.subject-checkbox:checked').length;
+                    if (checkedCount === 0) {
+                        btnRegister.disabled = true;
+                    } else {
+                        btnRegister.disabled = false;
+                    }
+                } else {
+                    btnRegister.disabled = false;
+                }
+            }
+
+            roleRadios.forEach(r => r.addEventListener('change', toggleExpertSection));
+            checkboxes.forEach(c => c.addEventListener('change', updateCounter));
+
+            // Initialize state
+            toggleExpertSection();
+            updateCounter();
+            
+            // Re-validate on submission attempt (browser native submit validation)
+            form.addEventListener('submit', (e) => {
+                const isExpert = document.getElementById('role-expert').checked;
+                const checkedCount = document.querySelectorAll('.subject-checkbox:checked').length;
+                if (isExpert && checkedCount === 0) {
+                    e.preventDefault();
+                    alert('Please select at least one expert subject before submitting.');
+                }
+            });
+        });
+    </script>
+}
+
+

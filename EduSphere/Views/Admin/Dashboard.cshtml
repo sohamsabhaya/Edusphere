@@ -1,0 +1,247 @@
+@model AdminDashboardViewModel
+@{
+    ViewData["Title"] = "Admin Dashboard";
+
+    string GetSubjectClass(string subject)
+    {
+        var normalized = subject.Trim().ToLowerInvariant();
+        if (normalized.Contains("security") || normalized.Contains("database"))
+        {
+            return "subject-pill subject-coral";
+        }
+
+        if (normalized.Contains("ai") || normalized.Contains("machine") || normalized.Contains("data"))
+        {
+            return "subject-pill subject-indigo";
+        }
+
+        if (normalized.Contains("theory") || normalized.Contains("cloud") || normalized.Contains("devops"))
+        {
+            return "subject-pill subject-amber";
+        }
+
+        return "subject-pill";
+    }
+
+    string TimeAgo(DateTime utc)
+    {
+        var days = (int)(DateTime.UtcNow - utc).TotalDays;
+        var hours = (int)(DateTime.UtcNow - utc).TotalHours;
+        if (hours < 1)
+        {
+            return "just now";
+        }
+
+        if (hours < 24)
+        {
+            return $"{hours}h ago";
+        }
+
+        if (days == 1)
+        {
+            return "1 day ago";
+        }
+
+        return $"{days} days ago";
+    }
+
+}
+
+<section class="admin-shell">
+    <section class="admin-hero">
+        <div class="section-kicker text-white-50">Administration</div>
+        <h1 class="admin-hero-title">Manage <em>resource quality and safety</em>.</h1>
+        <p>
+            @if (Model.PendingResources == 0 && Model.UnresolvedReports == 0)
+            {
+                <span>Everything is up to date &mdash; no pending items or open reports.</span>
+            }
+            else
+            {
+                @if (Model.PendingResources > 0)
+                {
+                    <span>
+                        @Model.PendingResources pending resource@(Model.PendingResources != 1 ? "s" : "")
+                        @if (Model.SubmittedToday > 0)
+                        {
+                            <span class="hero-count-highlight">(@Model.SubmittedToday new today)</span>
+                        }
+                    </span>
+                }
+                @if (Model.UnresolvedReports > 0)
+                {
+                    <span>@(Model.PendingResources > 0 ? " \u00b7 " : string.Empty)@Model.UnresolvedReports open report@(Model.UnresolvedReports != 1 ? "s" : "")</span>
+                }
+                <span> still require review.</span>
+            }
+        </p>
+    </section>
+
+    <section class="page-head" id="moderation-queue">
+        <div>
+            <div class="section-kicker">Moderation queue</div>
+            <h2 class="section-title">Pending resources</h2>
+            <p class="section-subtitle">Approve or reject items individually, or process them in bulk without leaving the page.</p>
+        </div>
+        <div class="page-actions">
+            <a class="btn btn-outline-secondary d-inline-flex align-items-center gap-2" asp-action="Reports">
+                Open reports
+                @if (Model.UnresolvedReports > 0)
+                {
+                    <span class="btn-count-badge">@Model.UnresolvedReports</span>
+                }
+            </a>
+            <a class="btn btn-outline-secondary" asp-action="Users">Manage users</a>
+        </div>
+    </section>
+
+    <section class="table-card">
+        <div class="card-header">
+            <div class="section-head">
+                <div>
+                    <h3 class="section-title">Review list</h3>
+                    <p class="section-subtitle mb-0">Bulk actions and rejection reasons still use the existing controller flow.</p>
+                </div>
+                <div class="text-danger small d-none" data-bulk-error></div>
+            </div>
+        </div>
+
+        <div class="card-body">
+            @if (!Model.PendingItems.Any())
+            {
+                <div class="empty-state">
+                    <div class="empty-state-icon">&#x2705;</div>
+                    <h3 class="empty-state-title">Queue is clear</h3>
+                    <p>No resources are waiting for review right now. New submissions will appear here automatically.</p>
+                </div>
+            }
+            else
+            {
+                <form asp-action="BulkApprove" method="post" id="bulkActionsForm">
+                    @Html.AntiForgeryToken()
+
+                    <div class="bulk-toolbar mb-3">
+                        <button class="btn btn-success btn-sm" type="submit" formaction="@Url.Action("BulkApprove", "Admin")" data-bulk-submit>Approve selected</button>
+                        <button class="btn btn-outline-danger btn-sm" type="button" data-bs-toggle="modal" data-bs-target="#bulkRejectModal" data-bulk-submit>Reject selected</button>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle">
+                            <thead>
+                            <tr>
+                                <th style="width: 3rem;">
+                                    <input class="form-check-input" type="checkbox" data-select-all />
+                                </th>
+                                <th>Resource</th>
+                                <th>Subject</th>
+                                <th>Uploader</th>
+                                <th>Submitted</th>
+                                <th class="text-end">Actions</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            @foreach (var item in Model.PendingItems)
+                            {
+                                var ageDays = (int)(DateTime.UtcNow - item.UploadedAt.ToUniversalTime()).TotalDays;
+                                var isUrgent = ageDays >= 3;
+                                <tr class="@(isUrgent ? "pending-row-urgent" : null)">
+                                    <td>
+                                        <input class="form-check-input" type="checkbox" name="ids" value="@item.ResourceId" data-bulk-item />
+                                    </td>
+                                    <td>
+                                        <span class="table-compact-title">@item.Title</span>
+                                        <span class="table-compact-subtitle">@(item.Description.Length > 80 ? item.Description[..80] + "..." : item.Description)</span>
+                                        @if (!string.IsNullOrWhiteSpace(item.Url))
+                                        {
+                                            <span class="url-preview-link">
+                                                <a href="@item.Url" target="_blank" rel="noopener noreferrer" title="@item.Url">Preview resource</a>
+                                            </span>
+                                        }
+                                    </td>
+                                    <td>
+                                        <span class="@GetSubjectClass(item.Subject)">@item.Subject</span>
+                                    </td>
+                                    <td>@item.UploadedByName</td>
+                                    <td>
+                                        <span class="table-compact-title">@item.UploadedAt.ToLocalTime().ToString("dd MMM yyyy")</span>
+                                        <span class="table-compact-subtitle @(isUrgent ? "text-urgency" : null)">@TimeAgo(item.UploadedAt.ToUniversalTime())</span>
+                                    </td>
+                                    <td class="text-end">
+                                        <div class="inline-actions justify-content-end">
+                                            <a class="btn btn-outline-secondary btn-sm" asp-action="Preview" asp-route-id="@item.ResourceId">View</a>
+                                            <button class="btn btn-success btn-sm" type="submit" formaction="@Url.Action("Approve", "Admin")" name="id" value="@item.ResourceId">Approve</button>
+                                            <button
+                                                class="btn btn-outline-danger btn-sm"
+                                                type="button"
+                                                data-bs-toggle="modal"
+                                                data-bs-target="#singleRejectModal"
+                                                data-single-reject-trigger
+                                                data-resource-id="@item.ResourceId"
+                                                data-resource-title="@item.Title">
+                                                Reject
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="bulk-toolbar mt-3">
+                        <button class="btn btn-success btn-sm" type="submit" formaction="@Url.Action("BulkApprove", "Admin")" data-bulk-submit>Approve selected</button>
+                        <button class="btn btn-outline-danger btn-sm" type="button" data-bs-toggle="modal" data-bs-target="#bulkRejectModal" data-bulk-submit>Reject selected</button>
+                    </div>
+                </form>
+            }
+        </div>
+    </section>
+</section>
+
+<div class="modal fade" id="singleRejectModal" tabindex="-1" aria-labelledby="singleRejectLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <form asp-action="Reject" method="post">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="id" data-single-reject-id />
+                <div class="modal-header">
+                    <h2 class="modal-title fs-5" id="singleRejectLabel">Reject Resource</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p class="mb-2">Add an optional reason for <span class="fw-semibold" data-single-reject-title>this resource</span>.</p>
+                    <label class="form-label" for="singleRejectionReason">Reason</label>
+                    <textarea id="singleRejectionReason" name="rejectionReason" class="form-control" rows="4" maxlength="500" placeholder="Optional reason"></textarea>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-danger">Reject resource</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="bulkRejectModal" tabindex="-1" aria-labelledby="bulkRejectLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <form asp-action="BulkReject" method="post">
+                @Html.AntiForgeryToken()
+                <div class="modal-header">
+                    <h2 class="modal-title fs-5" id="bulkRejectLabel">Reject Selected Resources</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div data-bulk-reject-ids></div>
+                    <p class="text-muted mb-2 d-none" data-bulk-reject-empty>Select at least one resource before opening this action.</p>
+                    <label class="form-label" for="bulkRejectionReason">Shared reason</label>
+                    <textarea id="bulkRejectionReason" name="rejectionReason" class="form-control" rows="4" maxlength="500" placeholder="Optional shared reason"></textarea>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-danger" data-bulk-reject-submit>Reject selected</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

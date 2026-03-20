@@ -1,0 +1,152 @@
+@model ExpertDashboardViewModel
+@{
+    ViewData["Title"] = "Expert Dashboard";
+}
+
+<div class="dashboard-header mb-4">
+    <div class="d-flex justify-content-between align-items-center">
+        <div>
+            <h1 class="h2 mb-1">Expert Dashboard</h1>
+            <p class="text-muted">
+                Manage reviews for your expertise fields:
+                @if (Model.MyExpertiseSubjects.Any())
+                {
+                    @foreach (var subject in Model.MyExpertiseSubjects)
+                    {
+                        <span class="badge bg-soft-primary text-primary me-1">@subject</span>
+                    }
+                }
+                else
+                {
+                    <span class="text-danger">No subjects assigned. Contact admin.</span>
+                }
+            </p>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12 mb-5">
+        <div class="section-card">
+            <div class="section-card-header d-flex justify-content-between align-items-center">
+                <h3 class="h5 mb-0">Pending My Review</h3>
+                <span class="badge bg-warning text-dark rounded-pill">@Model.PendingReviews.Count</span>
+            </div>
+
+            <div class="section-card-body">
+                @if (Model.PendingReviews.Any())
+                {
+                    <div class="resource-grid-compact">
+                        @foreach (var item in Model.PendingReviews)
+                        {
+                            <div class="resource-row-item">
+                                <div class="row align-items-center">
+                                    <div class="col-md-6">
+                                        <h4 class="h6 mb-1">@item.Title</h4>
+                                        <div class="item-meta">
+                                            <span class="badge bg-light text-dark me-2">@item.Subject</span>
+                                            <small class="text-muted">By @item.UploadedByName</small>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4 text-center">
+                                        <div class="expert-prompt text-primary small fw-bold">
+                                            <i class="bi bi-star-fill me-1"></i>
+                                            You haven't reviewed this yet - rate it to help the community.
+                                        </div>
+                                    </div>
+                                    <div class="col-md-2 text-end">
+                                        <a asp-controller="Resource" asp-action="Details" asp-route-id="@item.ResourceId" class="btn btn-sm btn-primary">
+                                            Rate now
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                }
+                else
+                {
+                    <div class="empty-state py-5 text-center">
+                        <div class="empty-icon mb-3">
+                            <i class="bi bi-check-circle-fill text-success" aria-hidden="true"></i>
+                        </div>
+                        <p class="text-muted mb-0">No pending reviews in your subjects. You're all caught up!</p>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12">
+        <div class="section-card">
+            <div class="section-card-header d-flex justify-content-between align-items-center">
+                <h3 class="h5 mb-0">Reviewed by Me</h3>
+                <span class="badge bg-success rounded-pill">@Model.MyReviews.Count</span>
+            </div>
+            <div class="section-card-body">
+                @if (Model.MyReviews.Any())
+                {
+                    <div class="resource-grid-compact">
+                        @foreach (var item in Model.MyReviews)
+                        {
+                            <div class="resource-row-item">
+                                <div class="row align-items-center">
+                                    <div class="col-md-7">
+                                        <h4 class="h6 mb-1">@item.Title</h4>
+                                        <div class="item-meta">
+                                            <span class="badge bg-light text-dark me-2">@item.Subject</span>
+                                            <small class="text-muted">Average: @item.AverageRating.ToString("0.0") / 5.0</small>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-5 text-end">
+                                        <a asp-controller="Resource" asp-action="Details" asp-route-id="@item.ResourceId" class="btn btn-sm btn-outline-secondary">
+                                            View details
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                }
+                else
+                {
+                    <div class="empty-state py-5 text-center">
+                        <p class="text-muted mb-0">You haven't submitted any reviews yet.</p>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.section-card {
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    overflow: hidden;
+    border: 1px solid rgba(0,0,0,0.05);
+}
+.section-card-header {
+    padding: 1.25rem 1.5rem;
+    background: #f8f9fa;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+}
+.section-card-body {
+    padding: 1.5rem;
+}
+.resource-row-item {
+    padding: 1.25rem;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+    transition: background 0.2s ease;
+}
+.resource-row-item:last-child {
+    border-bottom: none;
+}
+.resource-row-item:hover {
+    background: #fcfdfe;
+}
+.bg-soft-primary {
+    background-color: rgba(13, 110, 253, 0.1);
+}
+</style>

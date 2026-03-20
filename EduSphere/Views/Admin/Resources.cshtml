@@ -1,0 +1,258 @@
+@model AdminResourceListViewModel
+@{
+    ViewData["Title"] = "Resources";
+
+    var selectedStatus = Model.SelectedStatus.ToString();
+    var isDefaultApprovedFilter = Model.IsDefaultApprovedFilter;
+    var uploaderName = Model.UploaderName;
+    var uploadedBy = Model.UploadedBy;
+    var filterLabel = isDefaultApprovedFilter
+        ? "approved resources"
+        : $"{selectedStatus.ToLowerInvariant()} resources";
+
+    var pagination = Model.Pagination;
+    var totalPages = pagination.TotalPages;
+    var startPage = Math.Max(1, pagination.PageNumber - 2);
+    var endPage = Math.Min(totalPages, startPage + 4);
+    startPage = Math.Max(1, endPage - 4);
+
+    string GetSubjectClass(string subject)
+    {
+        var normalized = subject.Trim().ToLowerInvariant();
+        if (normalized.Contains("security") || normalized.Contains("database"))
+        {
+            return "subject-pill subject-coral";
+        }
+
+        if (normalized.Contains("ai") || normalized.Contains("machine") || normalized.Contains("data"))
+        {
+            return "subject-pill subject-indigo";
+        }
+
+        if (normalized.Contains("theory") || normalized.Contains("cloud") || normalized.Contains("devops"))
+        {
+            return "subject-pill subject-amber";
+        }
+
+        return "subject-pill";
+    }
+
+    string GetStatusClass(ResourceStatus status)
+    {
+        return status switch
+        {
+            ResourceStatus.Pending => "status-pill text-bg-warning",
+            ResourceStatus.Approved => "status-pill text-bg-success",
+            ResourceStatus.Rejected => "status-pill text-bg-danger",
+            _ => "status-pill text-bg-secondary"
+        };
+    }
+}
+
+<section class="admin-shell">
+    <nav class="admin-breadcrumb" aria-label="breadcrumb">
+        <a asp-controller="Admin" asp-action="Dashboard">Dashboard</a>
+        <span class="breadcrumb-sep">/</span>
+        <span>Resources</span>
+    </nav>
+
+    <section class="page-head">
+        <div>
+            <div class="section-kicker">Resource oversight</div>
+            <h1 class="page-title">Admin resources</h1>
+            <p class="page-subtitle">
+                @(uploadedBy.HasValue
+                    ? $"Showing {filterLabel} uploaded by {uploaderName ?? "the selected user"}."
+                    : isDefaultApprovedFilter
+                        ? "Showing approved resources by default. Switch filters to review pending or rejected items."
+                        : $"Showing {filterLabel}.")
+            </p>
+        </div>
+        <div class="page-actions">
+            <span class="micro-copy">@pagination.TotalItems resources</span>
+            <span class="micro-copy">Page @pagination.PageNumber / @pagination.TotalPages</span>
+            <a class="btn btn-outline-secondary" asp-action="Users">
+                <i class="bi bi-arrow-left me-1" aria-hidden="true"></i>
+                Back to users
+            </a>
+        </div>
+    </section>
+
+    <section class="chip-bar">
+        <a class="filter-chip @(isDefaultApprovedFilter ? "is-active" : null)"
+           asp-action="Resources"
+           asp-route-uploadedBy="@uploadedBy"
+           asp-route-page="1"
+           asp-route-pageSize="@pagination.PageSize">
+            All resources
+        </a>
+        @foreach (var status in Enum.GetValues<ResourceStatus>())
+        {
+            if (status == ResourceStatus.Approved)
+            {
+                continue;
+            }
+
+            <a class="filter-chip @(string.Equals(selectedStatus, status.ToString(), StringComparison.OrdinalIgnoreCase) ? "is-active" : null)"
+               asp-action="Resources"
+               asp-route-status="@status"
+               asp-route-uploadedBy="@uploadedBy"
+               asp-route-page="1"
+               asp-route-pageSize="@pagination.PageSize">
+                @status
+            </a>
+        }
+    </section>
+
+    @if (!Model.Resources.Any())
+    {
+        <section class="empty-state">
+            <div class="empty-state-icon">
+                <i class="bi bi-journal-x" aria-hidden="true"></i>
+            </div>
+            <h3 class="empty-state-title">No resources found</h3>
+            <p>Try another filter or return to the users page to pick another account.</p>
+        </section>
+    }
+    else
+    {
+        <section class="resource-grid">
+            @foreach (var item in Model.Resources)
+            {
+                <article class="resource-card">
+                    <div class="resource-card-top">
+                        <span class="@GetSubjectClass(item.Subject)">@item.Subject</span>
+                        <span class="@GetStatusClass(item.Status)">@item.Status</span>
+                    </div>
+
+                    <div class="meta-row">
+                        <span>@item.UploadedByName</span>
+                        <span class="meta-dot"></span>
+                        <span>@item.UploadedAt.ToLocalTime().ToString("dd MMM yyyy")</span>
+                    </div>
+
+                    <h2 class="resource-card-title">
+                        @item.Title
+                        @if (item.PendingExpertReview)
+                        {
+                            <span class="resource-status-badge resource-status-badge-pending ms-1">Pending Expert Review</span>
+                        }
+                    </h2>
+                    <p class="resource-summary">@item.Description</p>
+
+                    <div class="resource-card-foot">
+                        <div class="card-stat-row">
+                            <span class="card-nums">
+                                <i class="bi bi-bookmark-heart me-1" aria-hidden="true"></i>
+                                @item.BookmarkCount bookmarks
+                            </span>
+                            <span class="card-nums">
+                                <i class="bi bi-eye me-1" aria-hidden="true"></i>
+                                @item.Views views
+                            </span>
+                        </div>
+
+                        <div class="action-cluster">
+                            <a class="btn btn-outline-primary btn-sm" asp-action="Preview" asp-route-id="@item.ResourceId">
+                                <i class="bi bi-eye me-1" aria-hidden="true"></i>
+                                View
+                            </a>
+                            @if (!string.IsNullOrWhiteSpace(item.Url))
+                            {
+                                <a class="btn btn-outline-secondary btn-sm" href="@item.Url" target="_blank" rel="noopener">
+                                    <i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>
+                                    Visit link
+                                </a>
+                            }
+                            <form asp-action="DeleteResource"
+                                  method="post"
+                                  class="inline-form"
+                                  data-confirm-title="Delete resource"
+                                  data-confirm-message="Delete this resource and all related comments, ratings, bookmarks, and reports?"
+                                  data-confirm-submit-label="Delete resource"
+                                  data-confirm-button-class="btn btn-danger">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="id" value="@item.ResourceId" />
+                                <button class="btn btn-outline-danger btn-sm" type="submit">
+                                    <i class="bi bi-trash3 me-1" aria-hidden="true"></i>
+                                    Delete
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </article>
+            }
+        </section>
+
+        @if (totalPages > 1)
+        {
+            <nav class="resource-pagination" aria-label="Admin resource pagination">
+                <div class="resource-pagination-summary">
+                    <i class="bi bi-collection" aria-hidden="true"></i>
+                    Showing @pagination.StartItemIndex-@pagination.EndItemIndex of @pagination.TotalItems resources
+                </div>
+                <ul class="pagination pagination-sm mb-0">
+                    <li class="page-item @(pagination.HasPreviousPage ? null : "disabled")">
+                        <a class="page-link"
+                           asp-action="Resources"
+                           asp-route-status="@(isDefaultApprovedFilter ? null : Model.SelectedStatus)"
+                           asp-route-uploadedBy="@uploadedBy"
+                           asp-route-page="1"
+                           asp-route-pageSize="@pagination.PageSize"
+                           aria-label="First page">
+                            <i class="bi bi-chevron-double-left" aria-hidden="true"></i>
+                        </a>
+                    </li>
+                    <li class="page-item @(pagination.HasPreviousPage ? null : "disabled")">
+                        <a class="page-link"
+                           asp-action="Resources"
+                           asp-route-status="@(isDefaultApprovedFilter ? null : Model.SelectedStatus)"
+                           asp-route-uploadedBy="@uploadedBy"
+                           asp-route-page="@(pagination.PageNumber - 1)"
+                           asp-route-pageSize="@pagination.PageSize"
+                           aria-label="Previous page">
+                            <i class="bi bi-chevron-left" aria-hidden="true"></i>
+                        </a>
+                    </li>
+
+                    @for (var pageNumber = startPage; pageNumber <= endPage; pageNumber++)
+                    {
+                        <li class="page-item @(pageNumber == pagination.PageNumber ? "active" : null)">
+                            <a class="page-link"
+                               asp-action="Resources"
+                               asp-route-status="@(isDefaultApprovedFilter ? null : Model.SelectedStatus)"
+                               asp-route-uploadedBy="@uploadedBy"
+                               asp-route-page="@pageNumber"
+                               asp-route-pageSize="@pagination.PageSize">
+                                @pageNumber
+                            </a>
+                        </li>
+                    }
+
+                    <li class="page-item @(pagination.HasNextPage ? null : "disabled")">
+                        <a class="page-link"
+                           asp-action="Resources"
+                           asp-route-status="@(isDefaultApprovedFilter ? null : Model.SelectedStatus)"
+                           asp-route-uploadedBy="@uploadedBy"
+                           asp-route-page="@(pagination.PageNumber + 1)"
+                           asp-route-pageSize="@pagination.PageSize"
+                           aria-label="Next page">
+                            <i class="bi bi-chevron-right" aria-hidden="true"></i>
+                        </a>
+                    </li>
+                    <li class="page-item @(pagination.HasNextPage ? null : "disabled")">
+                        <a class="page-link"
+                           asp-action="Resources"
+                           asp-route-status="@(isDefaultApprovedFilter ? null : Model.SelectedStatus)"
+                           asp-route-uploadedBy="@uploadedBy"
+                           asp-route-page="@pagination.TotalPages"
+                           asp-route-pageSize="@pagination.PageSize"
+                           aria-label="Last page">
+                            <i class="bi bi-chevron-double-right" aria-hidden="true"></i>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        }
+    }
+</section>

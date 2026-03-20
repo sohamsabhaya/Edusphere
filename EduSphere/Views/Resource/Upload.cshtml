@@ -1,0 +1,106 @@
+@model UploadResourceViewModel
+@{
+    ViewData["Title"] = "Upload Resource";
+    var subjects = ViewBag.Subjects as List<string> ?? [];
+    var otherSubjectOptionValue = ViewBag.OtherSubjectOptionValue as string ?? "__other__";
+    var selectedSubject = Model.SelectedSubject;
+}
+
+<section class="form-panel">
+    <div class="page-head">
+        <div>
+            <div class="section-kicker">Submit resource</div>
+            <h1 class="page-title">Upload a new learning resource.</h1>
+            <p class="page-subtitle">Your submission goes through admin approval before publication in the EduSphere library.</p>
+        </div>
+        <div class="page-actions">
+            <a class="btn btn-outline-secondary" asp-action="Index">Back to library</a>
+        </div>
+    </div>
+
+    <section class="auth-card">
+        <form asp-action="Upload" method="post" class="form-grid">
+            @Html.AntiForgeryToken()
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div>
+                <label asp-for="Title" class="form-label"></label>
+                <input asp-for="Title" class="form-control" />
+                <span asp-validation-for="Title" class="text-danger"></span>
+            </div>
+
+            <div>
+                <label asp-for="SelectedSubject" class="form-label">Subject</label>
+                <select asp-for="SelectedSubject" class="form-select" id="selectedSubject">
+                    <option value="">Select a subject</option>
+                    @foreach (var subject in subjects)
+                    {
+                        if (string.Equals(subject, selectedSubject, StringComparison.Ordinal))
+                        {
+                            <option selected value="@subject">@subject</option>
+                        }
+                        else
+                        {
+                            <option value="@subject">@subject</option>
+                        }
+                    }
+                    <option value="@otherSubjectOptionValue">Other Subject</option>
+                </select>
+                <span asp-validation-for="SelectedSubject" class="text-danger"></span>
+            </div>
+
+            <div id="otherSubjectField" class="@(string.Equals(Model.SelectedSubject, otherSubjectOptionValue, StringComparison.Ordinal) ? string.Empty : "d-none")">
+                <label asp-for="NewSubject" class="form-label"></label>
+                <input asp-for="NewSubject" class="form-control" placeholder="Enter a new subject" />
+                <span asp-validation-for="NewSubject" class="text-danger"></span>
+            </div>
+
+            <div>
+                <label asp-for="Url" class="form-label"></label>
+                <input asp-for="Url" class="form-control" placeholder="https://example.com/resource" />
+                <span asp-validation-for="Url" class="text-danger"></span>
+            </div>
+
+            <div>
+                <label asp-for="Description" class="form-label"></label>
+                <textarea asp-for="Description" class="form-control" rows="6"></textarea>
+                <span asp-validation-for="Description" class="text-danger"></span>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Submit resource</button>
+                <a class="btn btn-outline-secondary" asp-action="Index">Cancel</a>
+            </div>
+        </form>
+    </section>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        (function () {
+            const subjectSelect = document.getElementById('selectedSubject');
+            const otherSubjectField = document.getElementById('otherSubjectField');
+            const otherValue = '@otherSubjectOptionValue';
+
+            function toggleOtherSubject() {
+                if (!subjectSelect || !otherSubjectField) {
+                    return;
+                }
+
+                if (subjectSelect.value === otherValue) {
+                    otherSubjectField.classList.remove('d-none');
+                } else {
+                    otherSubjectField.classList.add('d-none');
+                }
+            }
+
+            if (subjectSelect) {
+                subjectSelect.addEventListener('change', toggleOtherSubject);
+            }
+
+            toggleOtherSubject();
+        })();
+    </script>
+}
+

@@ -1,0 +1,100 @@
+@model IReadOnlyList<ResourceListItemViewModel>
+@{
+    ViewData["Title"] = "Bookmarks";
+
+    string GetSubjectClass(string subject)
+    {
+        var normalized = subject.Trim().ToLowerInvariant();
+        if (normalized.Contains("security") || normalized.Contains("database"))
+        {
+            return "subject-pill subject-coral";
+        }
+
+        if (normalized.Contains("ai") || normalized.Contains("machine") || normalized.Contains("data"))
+        {
+            return "subject-pill subject-indigo";
+        }
+
+        if (normalized.Contains("theory") || normalized.Contains("cloud") || normalized.Contains("devops"))
+        {
+            return "subject-pill subject-amber";
+        }
+
+        return "subject-pill";
+    }
+}
+
+<section class="page-head">
+    <div>
+        <div class="section-kicker">Saved collection</div>
+        <h1 class="page-title">Your bookmarked learning resources.</h1>
+        <p class="page-subtitle">Revisit trusted materials you saved from across the library and continue learning without starting over.</p>
+    </div>
+    <div class="page-actions">
+        <span class="micro-copy">@Model.Count saved resources</span>
+        <a asp-action="Index" class="btn btn-outline-secondary">Browse more</a>
+    </div>
+</section>
+
+@if (!Model.Any())
+{
+    <section class="empty-state">
+        <h3 class="empty-state-title">You have not saved any resources yet.</h3>
+        <p>Bookmark resources from the details page and they will appear here.</p>
+    </section>
+}
+else
+{
+    <section class="resource-grid">
+        @foreach (var item in Model)
+        {
+            var filledStars = (int)Math.Round(item.AverageRating, MidpointRounding.AwayFromZero);
+
+            <article class="resource-card">
+                <div class="resource-card-top">
+                    <span class="@GetSubjectClass(item.Subject)">@item.Subject</span>
+                    <span class="micro-copy">Saved @(item.BookmarkedAt?.ToLocalTime().ToString("dd MMM yyyy") ?? "-")</span>
+                </div>
+
+                <div class="meta-row">
+                    <span>@item.UploadedByName</span>
+                    <span class="meta-dot"></span>
+                    <span>@item.UploadedAt.ToLocalTime().ToString("dd MMM yyyy")</span>
+                </div>
+
+                <h2 class="resource-card-title">
+                    @item.Title
+                    @if(item.PendingExpertReview){<span class="resource-status-badge resource-status-badge-pending ms-1">Pending Expert Review</span>}
+                </h2>
+                <p class="resource-summary">@item.Description</p>
+
+                <div class="resource-card-foot">
+                    <div class="rating-strip">
+                        <div class="star-row" aria-label="Rating @item.AverageRating.ToString("0.0") out of 5">
+                            @for (var i = 1; i <= 5; i++)
+                            {
+                                <span class="@(i > filledStars ? "is-empty" : null)">&#9733;</span>
+                            }
+                        </div>
+                        <span class="rating-value">@item.AverageRating.ToString("0.0") rating</span>
+                    </div>
+
+                    <div class="card-stat-row">
+                        <span class="card-nums">@item.BookmarkCount bookmarks</span>
+                        <span class="card-nums">@item.Views views</span>
+                    </div>
+
+                    <div class="action-cluster">
+                        <a class="btn btn-outline-primary btn-sm" asp-action="Details" asp-route-id="@item.ResourceId">View details</a>
+                        <form asp-action="ToggleBookmark" method="post" class="bookmark-inline-form">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="resourceId" value="@item.ResourceId" />
+                            <input type="hidden" name="returnUrl" value="@Url.Action("Bookmarks", "Resource")" />
+                            <button class="btn btn-outline-danger btn-sm" type="submit">Remove bookmark</button>
+                        </form>
+                    </div>
+                </div>
+            </article>
+        }
+    </section>
+}
